@@ -144,14 +144,14 @@
     /* Bottle — absolutely positioned, large, behind text */
     .hero-bottle {
       position: absolute;
-      right: -6rem;
+      right: 7vw;
       top: 7rem;
       z-index: 1;
       display: flex;
       align-items: flex-start;
     }
     .hero-bottle img {
-      height: 64vh;
+      height: 66vh;
       width: auto;
       mix-blend-mode: multiply;
       filter: drop-shadow(0 0 60px rgba(201,107,126,.3))
@@ -371,7 +371,7 @@
       max-width: 80%;
       object-fit: contain;
       z-index: 1;
-      filter: drop-shadow(0 12px 40px rgba(0,0,0,.25));
+      filter: drop-shadow(0 18px 30px rgba(163,70,90,.22));
       transition: transform .6s cubic-bezier(.25,.46,.45,.94);
     }
     .prod-card:hover .prod-card-bottle { transform: translateX(-50%) translateY(-6px) scale(1.03); }
@@ -773,8 +773,8 @@
       #hero { padding: 7rem 1.4rem 3rem; }
       .hero-text { max-width: 100%; }
       .hero-h1 { font-size: clamp(2.6rem, 13vw, 5rem); }
-      .hero-bottle { right: -2rem; top: auto; bottom: 0; opacity: 1; }
-      .hero-bottle img { height: 58vw; }
+      .hero-bottle { right: 0; left: 0; justify-content: center; top: auto; bottom: 1.5rem; opacity: 1; }
+      .hero-bottle img { height: 72vw; }
       .hero-sub { font-size: .9rem; max-width: 100%; }
       .hero-cta { padding: 1.2rem 2.8rem; font-size: .95rem; margin-top: 2rem; }
 
@@ -871,7 +871,7 @@
     </div>
 
     <div class="hero-bottle" aria-hidden="true">
-      <img src="brand_assets/Ontwerp zonder titel (70).webp" alt="" width="2048" height="1535">
+      <img src="brand_assets/miss-chill-front.webp" alt="" width="1745" height="1800">
     </div>
 
   </section>
@@ -919,9 +919,9 @@
              src="https://placehold.co/800x1067/F2BFCA/F2BFCA"
              alt="" width="800" height="1067" loading="lazy">
         <img class="prod-card-bottle"
-             src="brand_assets/Ontwerp zonder titel (70).webp"
+             src="brand_assets/miss-chill-front.webp"
              alt="Miss Chill Rosé fles"
-             width="2048" height="1535" loading="lazy">
+             width="1745" height="1800" loading="lazy">
         <div class="prod-card-info">
           <p class="prod-card-tag" data-i18n="products.card1_tag">Sweet Aromas · Available Now</p>
           <p class="prod-card-name" id="prod-h">Miss Chill Alc. Free<br>Rosé</p>

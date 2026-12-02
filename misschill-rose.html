@@ -161,16 +161,87 @@
       border-radius: 50%;
       border: 1px solid rgba(201,162,84,.12);
     }
+    .rose-visual { flex-direction: column; gap: 2.4rem; padding: 6rem 0 2.5rem; }
+    .rose-stage {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .rose-bottle {
       position: relative;
       z-index: 1;
-      max-height: 68vh;
-      max-width: 80%;
+      max-height: 100%;
+      max-width: 78%;
       width: auto;
       height: auto;
-      mix-blend-mode: multiply;
+      object-fit: contain;
+      filter: drop-shadow(0 30px 40px rgba(163,70,90,.12));
+      transition: opacity .35s ease;
       animation: floatBottle 6s ease-in-out infinite;
     }
+    .rose-bottle.is-fading { opacity: 0; }
+
+    /* Thumbnail strip */
+    .rose-thumbs {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0 1.4rem;
+    }
+    .rose-thumb {
+      width: 4.4rem;
+      aspect-ratio: 4/5;
+      padding: .35rem;
+      background: #fff;
+      border: 1px solid rgba(201,162,84,.22);
+      border-radius: .9rem;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(42,21,32,.04), 0 8px 20px -10px rgba(42,21,32,.12);
+      transition: transform .25s ease, opacity .25s ease;
+      opacity: .72;
+    }
+    .rose-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: .55rem; }
+    .rose-thumb:hover { opacity: 1; transform: translateY(-3px); }
+    .rose-thumb:active { transform: translateY(0) scale(.96); }
+    .rose-thumb.is-active { opacity: 1; border-color: var(--c-secondary); box-shadow: 0 0 0 1px var(--c-secondary), 0 10px 24px -10px rgba(163,70,90,.3); }
+    .rose-thumb:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (prefers-reduced-motion: reduce) { .rose-bottle { animation: none; } }
+
+    /* Label info: ingredients + nutrition */
+    .rose-labelinfo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      border-top: 1px solid rgba(201,162,84,.18);
+      padding-top: 1.6rem;
+      margin-bottom: 3.5rem;
+    }
+    .rose-ingredients-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; line-height: 1.55;
+      color: rgba(42,21,32,.7);
+      max-width: 34ch;
+    }
+    .rose-nutrition { width: 100%; border-collapse: collapse; font-family: 'Barlow Condensed', sans-serif; }
+    .rose-nutrition caption { text-align: left; }
+    .rose-nutrition th, .rose-nutrition td {
+      padding: .55rem 0;
+      font-size: 1rem;
+      border-bottom: 1px solid rgba(201,162,84,.12);
+      color: rgba(42,21,32,.7);
+    }
+    .rose-nutrition th { text-align: left; font-weight: 400; }
+    .rose-nutrition td { text-align: right; font-weight: 700; color: var(--c-placeholder); white-space: nowrap; }
+    @media (max-width: 700px) { .rose-labelinfo { grid-template-columns: 1fr; } }
 
     /* Right — info panel */
     .rose-info {
@@ -365,7 +436,8 @@
     @media (max-width: 900px) {
       .cocktails-grid { grid-template-columns: 1fr; }
       #rose-hero { grid-template-columns: 1fr; }
-      .rose-visual { height: 60vw; position: relative; }
+      .rose-visual { height: auto; position: relative; padding: 7rem 0 2.5rem; }
+      .rose-stage { height: 62vw; flex: none; }
       .rose-info { padding: 4rem 5vw 5rem; }
     }
 
@@ -631,8 +703,10 @@
       .nav-logo { padding: 10px 0 0 10px; }
 
       #rose-hero { grid-template-columns: 1fr; min-height: unset; padding-top: 5.5rem; }
-      .rose-visual { height: 92vw; min-height: 340px; position: relative; top: auto; padding-top: 2.5rem; }
-      .rose-bottle { max-height: 75vw; }
+      .rose-visual { height: auto; min-height: 0; position: relative; top: auto; padding: 1.5rem 0 2rem; gap: 1.6rem; }
+      .rose-stage { height: 92vw; flex: none; }
+      .rose-thumbs { flex-wrap: nowrap; gap: .45rem; padding: 0 1rem; }
+      .rose-thumb { width: 3.1rem; flex: none; border-radius: .7rem; padding: .25rem; }
       .rose-info { padding: 3rem 1.4rem 5rem; }
       .rose-name { font-size: clamp(2.8rem, 14vw, 5rem); line-height: 1.1; }
       .rose-specs { grid-template-columns: 1fr 1fr; }
@@ -708,11 +782,39 @@
   <section id="rose-hero" aria-labelledby="rose-product-name">
 
     <!-- Left: sticky bottle -->
-    <div class="rose-visual" aria-hidden="true">
-      <img class="rose-bottle"
-           src="brand_assets/Ontwerp zonder titel (70).webp"
-           alt="Miss Chill Alc. Free Rosé"
-           width="2048" height="1535">
+    <div class="rose-visual">
+      <div class="rose-stage">
+        <img class="rose-bottle" id="rose-main"
+             src="brand_assets/miss-chill-front.webp"
+             alt="Miss Chill Alc. Free Rosé"
+             width="1745" height="1800">
+      </div>
+      <div class="rose-thumbs" role="group" aria-label="Miss Chill">
+        <button class="rose-thumb is-active" type="button" aria-pressed="true" data-src="brand_assets/miss-chill-front.webp" data-w="1745" data-h="1800">
+          <img src="brand_assets/miss-chill-front.webp" alt="" width="1745" height="1800">
+          <span class="sr-only" data-i18n="rose.view_front">Front</span>
+        </button>
+        <button class="rose-thumb" type="button" aria-pressed="false" data-src="brand_assets/miss-chill-three-quarter.webp" data-w="1657" data-h="1800">
+          <img src="brand_assets/miss-chill-three-quarter.webp" alt="" width="1657" height="1800" loading="lazy">
+          <span class="sr-only" data-i18n="rose.view_angle">Three-quarter view</span>
+        </button>
+        <button class="rose-thumb" type="button" aria-pressed="false" data-src="brand_assets/miss-chill-angle.webp" data-w="1003" data-h="1800">
+          <img src="brand_assets/miss-chill-angle.webp" alt="" width="1003" height="1800" loading="lazy">
+          <span class="sr-only" data-i18n="rose.view_nutrition">Side label with nutrition facts</span>
+        </button>
+        <button class="rose-thumb" type="button" aria-pressed="false" data-src="brand_assets/miss-chill-side.webp" data-w="638" data-h="1600">
+          <img src="brand_assets/miss-chill-side.webp" alt="" width="638" height="1600" loading="lazy">
+          <span class="sr-only" data-i18n="rose.view_side">Side</span>
+        </button>
+        <button class="rose-thumb" type="button" aria-pressed="false" data-src="brand_assets/miss-chill-back.webp" data-w="1656" data-h="1800">
+          <img src="brand_assets/miss-chill-back.webp" alt="" width="1656" height="1800" loading="lazy">
+          <span class="sr-only" data-i18n="rose.view_back">Back label</span>
+        </button>
+        <button class="rose-thumb" type="button" aria-pressed="false" data-src="brand_assets/miss-chill-neck.webp" data-w="1154" data-h="1600">
+          <img src="brand_assets/miss-chill-neck.webp" alt="" width="1154" height="1600" loading="lazy">
+          <span class="sr-only" data-i18n="rose.view_detail">Neck label and illustration</span>
+        </button>
+      </div>
     </div>
 
     <!-- Right: product info -->
@@ -771,6 +873,24 @@
           <p class="rose-spec-label" data-i18n="rose.spec4_label">Origin</p>
           <p class="rose-spec-value" data-i18n="rose.spec4_value">Belgium</p>
         </div>
+      </div>
+
+      <!-- Label info: ingredients & nutrition (from the back/side label) -->
+      <p class="rose-section-label reveal" data-i18n="rose.label_info">On the label</p>
+      <div class="rose-labelinfo reveal d1">
+        <div class="rose-ingredients">
+          <p class="rose-spec-label" data-i18n="rose.ingredients_label">Ingredients</p>
+          <p class="rose-ingredients-text" data-i18n="rose.ingredients_text">Water, cane sugar, natural flavourings, acid: citric acid, preservatives: E202, E211.</p>
+        </div>
+        <table class="rose-nutrition">
+          <caption class="rose-spec-label" data-i18n="rose.nutrition_label">Nutrition per 100 ml</caption>
+          <tbody>
+            <tr><th scope="row" data-i18n="rose.n_energy">Energy</th><td>144 kJ / 34 kcal</td></tr>
+            <tr><th scope="row" data-i18n="rose.n_carbs">Carbohydrates</th><td>8.2 g</td></tr>
+            <tr><th scope="row" data-i18n="rose.n_sugars">of which sugars</th><td>8.2 g</td></tr>
+            <tr><th scope="row" data-i18n="rose.n_alcohol">Alcohol</th><td>&lt; 0.5% vol.</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <!-- CTA -->
@@ -897,6 +1017,25 @@
       });
     }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
     reveals.forEach(el => io.observe(el));
+
+    // Product gallery
+    (function() {
+      const main = document.getElementById('rose-main');
+      const thumbs = document.querySelectorAll('.rose-thumb');
+      thumbs.forEach(function(t) {
+        t.addEventListener('click', function() {
+          if (t.classList.contains('is-active')) return;
+          thumbs.forEach(function(o) { o.classList.remove('is-active'); o.setAttribute('aria-pressed', 'false'); });
+          t.classList.add('is-active'); t.setAttribute('aria-pressed', 'true');
+          main.classList.add('is-fading');
+          setTimeout(function() {
+            main.src = t.dataset.src; main.width = t.dataset.w; main.height = t.dataset.h;
+            main.alt = t.querySelector('.sr-only').textContent;
+            main.onload = function() { main.classList.remove('is-fading'); };
+          }, 220);
+        });
+      });
+    })();
 
     // Mobile menu
     (function() {

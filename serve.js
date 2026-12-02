@@ -10,12 +10,13 @@ const MIME_TYPES = {
   '.css': 'text/css',
   '.json': 'application/json',
   '.png': 'image/png',
-  '.jpg': 'image/jpg',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
 };
 
 http.createServer((req, res) => {
-  let filePath = '.' + req.url;
+  let filePath = '.' + decodeURIComponent(req.url.split('?')[0]);
   if (filePath === './') filePath = './index.html';
 
   const extname = String(path.extname(filePath)).toLowerCase();
