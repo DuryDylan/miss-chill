@@ -13,6 +13,7 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.glb': 'model/gltf-binary',
 };
 
 http.createServer((req, res) => {

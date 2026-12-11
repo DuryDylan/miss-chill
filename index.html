@@ -6,832 +6,242 @@
   <link rel="icon" type="image/png" href="brand_assets/favicon.png">
   <title>Miss Chill · Premium Alc. Free Spirits | Het alcoholvrije merk van Sir Chill</title>
   <meta name="description" content="Ontdek Miss Chill, de premium Alc. Free spirits van Sir Chill. Verfijnde alcoholvrije gin en rosé voor elk moment. Elegant, bewust en 100% Belgisch.">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/models/miss-chill.glb" as="fetch" crossorigin>
   <script src="https://cdn.jsdelivr.net/npm/i18next@23/dist/umd/i18next.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/i18next-browser-languagedetector@8/dist/umd/i18nextBrowserLanguageDetector.min.js"></script>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <link rel="stylesheet" href="assets/mc.css">
   <style>
-    /* ── MISS CHILL MOODBOARD PALETTE ── */
-    :root {
-      --c-bg:          #FAF2EC;
-      --c-text-alt:    #FAF2EC;
-      --c-placeholder: #2A1520;
-      --c-accent:      #C96B7E;
-      --c-secondary:   #C9A254;
-      --c-accent-dark: #A3465A;
-      --text-color:    var(--c-accent);
-
-      --columns:      4;
-      --gutter:       2rem;
-      --width:        90vw;
-      --offset:       calc((100vw - var(--width)) / 2);
-      --offset-half:  calc((100vw - var(--width)) / 4);
-      --offset-double:calc(100vw - var(--width));
-      --gutter-half:  calc(var(--gutter) / 2);
-      --gutter-double:calc(var(--gutter) * 2);
-      --height:       100svh;
-      --radius:       2rem;
-      --col:          calc((var(--width) - (var(--columns) - 1) * var(--gutter)) / var(--columns));
+    body.is-loading { overflow: hidden; }
+    /* ═════════ LOADER ═════════ */
+    #loader {
+      position: fixed; inset: 0; z-index: 300;
+      background: var(--bordeaux);
+      display: grid; place-items: center;
+      transition: transform 1.1s var(--ease);
     }
-    @media screen and (min-width: 960px) {
-      :root { --columns: 8; --gutter: 2rem; --width: 95vw; }
+    #loader.done { transform: translateY(-100%); }
+    .loader-inner { display: grid; justify-items: center; gap: 2rem; transition: opacity .5s ease; }
+    #loader.done .loader-inner { opacity: 0; }
+    .loader-logo { width: min(240px, 55vw); filter: brightness(0) invert(1); opacity: .95; }
+    .loader-bar { width: min(240px, 55vw); height: 1px; background: rgba(255,248,243,.2); overflow: hidden; }
+    .loader-bar span { display: block; height: 100%; background: var(--champagne); transform-origin: left; transform: scaleX(0); transition: transform .3s ease; }
+    .loader-pct { font-family: var(--serif); font-style: italic; color: var(--satin); font-size: 1.1rem; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+
+    /* ═════════ INTRO (HERO) ═════════ */
+    #hero { position: relative; height: 560vh; background: var(--bordeaux); color: var(--satin); }
+    .intro-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .intro-stage::before { /* soft vignette for depth */
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(120% 90% at 50% 45%, rgba(240,128,111,.16), transparent 60%), radial-gradient(140% 100% at 50% 110%, rgba(30,6,12,.5), transparent 55%);
     }
 
-    /* ── RESET (from reference) ── */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: rgba(0,0,0,0);
+    .intro-title { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center; padding: 0 var(--pad); will-change: transform, opacity; }
+    .intro-title .line1 { display: block; font-family: var(--sans); font-weight: 400; font-size: clamp(.9rem, 1.6vw, 1.35rem); letter-spacing: .5em; margin-right: -.6em; }
+    .intro-title .line2 {
+      display: block; font-family: var(--serif); font-weight: 500; font-optical-sizing: auto;
+      font-size: 11vw; line-height: .95; letter-spacing: -.01em; margin-top: .15em; color: var(--satin); white-space: nowrap;
     }
-    blockquote,body,dd,dl,dt,fieldset,figure,
-    h1,h2,h3,h4,h5,h6,hr,html,iframe,legend,
-    li,ol,p,pre,ul { border:none; margin:0; padding:0; }
-    html,body { min-height:100%; width:100%; }
-    html {
-      line-height:1;
-      -webkit-text-size-adjust:100%;
-      scroll-behavior:auto;
+    .intro-title .subtitle { display: block; margin-top: 2rem; font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 1.5vw, 1.3rem); color: var(--champagne); letter-spacing: .02em; text-transform: lowercase; }
+    .intro-title .subtitle::first-letter { text-transform: uppercase; }
+    .ch { display: inline-block; will-change: transform, opacity; }
+    .w { display: inline-block; white-space: nowrap; }
+
+    /* load-in of the title */
+    .intro-title .line2 .ch { transform: translateY(110%); opacity: 0; transition: transform 1.2s var(--ease), opacity 1.2s ease; transition-delay: calc(var(--i) * 45ms + .15s); }
+    .intro-title .line1, .intro-title .subtitle { opacity: 0; transform: translateY(14px); transition: transform 1s var(--ease), opacity 1s ease; }
+    .intro-title .line1 { transition-delay: .1s; }
+    .intro-title .subtitle { transition-delay: .9s; }
+    .line2-mask { display: block; overflow: hidden; padding-bottom: .06em; }
+    body.ready .intro-title .line2 .ch, body.ready .intro-title .line1, body.ready .intro-title .subtitle { transform: none; opacity: 1; }
+
+    #bottle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+    .bottle-fallback { display: none; }
+    .no-webgl .bottle-fallback { display: block; position: absolute; z-index: 3; right: 8vw; top: 50%; width: min(42vw, 560px); transform: translateY(-50%); }
+
+    /* gold glints */
+    .glints { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .glint { position: absolute; width: var(--s); height: var(--s); color: var(--champagne); opacity: 0; animation: glint var(--d) ease-in-out var(--delay) infinite; }
+    .glint svg { width: 100%; height: 100%; display: block; }
+    @keyframes glint {
+      0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+      45%, 55% { opacity: .9; transform: scale(1) rotate(45deg); }
     }
 
-    /* ── BODY (from reference) ── */
-    body {
-      background-color: var(--c-bg);
-      color: var(--c-accent);
-      font-family: 'Bebas Neue', Helvetica, sans-serif;
-      font-size: max(2rem, min(2vw, 3rem));
-      line-height: 100%;
-      overflow-x: hidden;
-      overscroll-behavior-x: contain;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    body::-webkit-scrollbar { display: none; }
-    ::-webkit-scrollbar-thumb,
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::selection { background: var(--c-secondary); color: var(--c-accent); }
+    /* statement assembled on scroll */
+    #statement { position: absolute; z-index: 4; left: var(--pad); top: 50%; transform: translateY(-50%); width: min(46vw, 720px); pointer-events: none; }
+    #statement.live { pointer-events: auto; }
+    .statement-label { font-size: .78rem; letter-spacing: .22em; color: var(--champagne); margin-bottom: 1.6rem; will-change: opacity; }
+    .statement-h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 5vw, 5.4rem); line-height: 1.02; letter-spacing: -.01em; }
+    .statement-h2 .l2 { display: block; font-style: italic; font-weight: 500; color: var(--coral); }
+    .statement-sub { margin-top: 2rem; max-width: 46ch; color: rgba(255,248,243,.82); will-change: opacity, transform; }
+    .scroll-cue { position: absolute; z-index: 4; bottom: 2rem; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: .7rem; font-size: .7rem; letter-spacing: .3em; color: rgba(255,248,243,.7); }
+    .scroll-cue i { display: block; width: 1px; height: 46px; background: rgba(255,248,243,.25); overflow: hidden; position: relative; }
+    .scroll-cue i::after { content: ''; position: absolute; inset: 0; background: var(--champagne); animation: cue 2.2s var(--ease) infinite; }
+    @keyframes cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
 
-    img { max-width:100%; height:auto; display:block; }
-    a   { color:inherit; text-decoration:none; }
+    /* the lady: rises, then we dive into her */
+    .intro-lady { position: absolute; z-index: 5; left: 50%; bottom: 0; width: min(120vw, 1500px); transform-origin: 72% 30%; will-change: transform; pointer-events: none; }
+    .intro-lady img { width: 100%; filter: brightness(0) invert(1); opacity: .96; }
+    .intro-veil { position: absolute; inset: 0; z-index: 6; background: var(--powder); opacity: 0; pointer-events: none; will-change: opacity; }
 
-    /* ─────────────────────────────────────────────
-       NAV
-    ───────────────────────────────────────────── */
-    #nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      padding: 1.4rem var(--offset);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: background .35s ease;
-    }
-    #nav.scrolled {
-      background: rgba(250,242,236,.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201,107,126,.08);
-    }
-    .nav-logo img {
-      height: 3.8rem;
-      width: auto;
-      object-fit: contain;
-      filter: none;
-      transition: opacity .3s, filter .35s ease;
-    }
-    .nav-logo:hover img { opacity: .7; }
+    /* ═════════ ABOUT ═════════ */
+    #about { position: relative; padding: clamp(6rem, 12vw, 11rem) var(--pad) clamp(5rem, 10vw, 9rem); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+    .about-tag { font-size: .8rem; letter-spacing: .16em; color: var(--coral-deep); font-weight: 500; margin-bottom: 1.8rem; }
+    .about-h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 7.2vw, 7.5rem); line-height: .95; color: var(--bordeaux); letter-spacing: -.02em; }
+    .about-h2 .l2 { display: block; font-style: italic; font-weight: 500; padding-left: .9em; }
+    .about-body { margin-top: 2.6rem; max-width: 52ch; color: var(--ink-soft); }
+    .about-text { position: sticky; top: 7rem; }
+    .about-images { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.75rem); }
+    .about-img { border-radius: 4px; overflow: hidden; box-shadow: var(--shadow); }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); will-change: transform; }
+    .about-img:nth-child(1) { aspect-ratio: 4/5; }
+    .about-img:nth-child(2) { aspect-ratio: 4/5; margin-top: 30%; }
+    .about-img:nth-child(3) { aspect-ratio: 4/5; margin-top: -30%; }
+    .about-img:nth-child(4) { aspect-ratio: 4/5; }
 
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      font-size: 1rem;
-      letter-spacing: .2em;
-      color: var(--c-accent);
-      transition: color .35s;
-    }
-    .nav-links a:hover { color: var(--c-secondary); }
-    .nav-links a:focus-visible { outline: 2px solid var(--c-secondary); outline-offset: 3px; }
+    /* ═════════ PRODUCTS ═════════ */
+    #products { padding: clamp(4rem, 9vw, 8rem) var(--pad) clamp(6rem, 11vw, 10rem); }
+    .prod-label { font-size: .8rem; letter-spacing: .16em; color: var(--coral-deep); font-weight: 500; margin-bottom: 2.5rem; }
+    .prod-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1rem, 2.5vw, 2.5rem); }
+    .prod-card { position: relative; border-radius: 6px; overflow: hidden; min-height: clamp(460px, 48vw, 720px); display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--shadow); isolation: isolate; }
+    .prod-card.rose { background: radial-gradient(90% 70% at 60% 40%, #F7A597 0%, var(--coral) 45%, #D9604F 100%); color: var(--ink); }
+    .prod-card.rose .prod-card-info { max-width: 50%; }
+    .prod-card-bottle { position: absolute; z-index: -1; right: 2%; top: 50%; width: min(52%, 520px); transform: translateY(-56%); transition: transform .9s var(--ease); filter: drop-shadow(0 30px 40px rgba(91,26,43,.35)); }
+    .prod-card.rose:hover .prod-card-bottle { transform: translateY(-58%) rotate(-6deg) scale(1.03); }
+    .prod-card.rose:active .prod-card-bottle { transform: translateY(-57%) rotate(-3deg) scale(.99); }
+    .prod-card-info { padding: clamp(1.5rem, 3vw, 2.75rem); display: grid; gap: .8rem; }
+    .prod-card-tag { font-size: .75rem; letter-spacing: .18em; font-weight: 400; }
+    .prod-card-name { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 4.4vw, 4.4rem); line-height: .98; letter-spacing: -.01em; }
+    .prod-card-more { display: inline-flex; align-items: center; gap: .7rem; margin-top: .8rem; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 400; }
+    .prod-card-more svg { width: 18px; transition: transform .35s var(--ease); }
+    .prod-card.rose:hover .prod-card-more svg { transform: translateX(6px); }
+    .prod-card.cs { background: var(--bordeaux); color: var(--satin); }
+    /* Coming soon: veiled bottle */
+    .prod-card.cs { background: radial-gradient(70% 55% at 50% 36%, #6E2236 0%, var(--bordeaux) 55%, var(--bordeaux-2) 100%); }
+    .cs-stage { position: absolute; inset: 0 0 30% 0; z-index: -1; overflow: hidden; }
+    .cs-halo { position: absolute; left: 50%; top: 52%; width: min(70%, 420px); aspect-ratio: 1; margin: calc(min(70%, 420px) / -2) 0 0 calc(min(70%, 420px) / -2); border-radius: 50%; background: conic-gradient(from 0deg, rgba(217,183,126,0), rgba(217,183,126,.28), rgba(240,128,111,.18), rgba(217,183,126,0) 60%); filter: blur(28px); animation: csSpin 14s linear infinite; opacity: .8; transition: opacity .6s ease; }
+    .cs-bottle { position: absolute; left: 50%; top: 54%; width: min(46%, 300px); transform: translate(-50%, -50%); transition: transform .9s var(--ease); }
+    .cs-silhouette { display: block; width: 100%; filter: brightness(0) drop-shadow(0 0 1.5px rgba(217,183,126,.9)) drop-shadow(0 18px 30px rgba(0,0,0,.35)); opacity: .62; }
+    .cs-sheen { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url('brand_assets/miss-chill-front-600.webp') center / contain no-repeat; mask: url('brand_assets/miss-chill-front-600.webp') center / contain no-repeat; }
+    .cs-sheen i { position: absolute; top: -10%; bottom: -10%; left: 0; width: 34%; background: linear-gradient(100deg, transparent, rgba(255,240,220,.38) 45%, rgba(255,255,255,.55) 50%, rgba(255,240,220,.38) 55%, transparent); transform: translateX(-120%) skewX(-12deg); animation: csSheen 4.8s var(--ease) infinite; }
+    .cs-seal { position: absolute; left: 50%; top: 58%; width: clamp(52px, 5.4vw, 76px); height: clamp(52px, 5.4vw, 76px); line-height: 1; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #F3D9A6, var(--champagne) 55%, #A9844B); color: var(--bordeaux-2); font-family: var(--serif); font-variation-settings: 'opsz' 11; font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2.4rem); box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 18px rgba(0,0,0,.3), inset 0 0 0 3px rgba(255,248,243,.25); transition: transform .6s var(--ease); }
+    .cs-spark { position: absolute; left: var(--x); top: var(--y); width: 14px; height: 14px; background: var(--champagne); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: 0; animation: csTwinkle 3.2s ease-in-out var(--d) infinite; }
+    .cs-light { position: absolute; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; background: radial-gradient(circle, rgba(255,232,200,.2), transparent 65%); opacity: 0; transform: translate(var(--mx, 50%), var(--my, 50%)); transition: opacity .4s ease; pointer-events: none; }
+    .cs-ribbon { position: absolute; z-index: 2; top: 2.4rem; right: -4.2rem; width: 19rem; transform: rotate(35deg); overflow: hidden; background: var(--champagne); color: var(--ink); padding: .55rem 0; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 20px rgba(0,0,0,.25); }
+    .cs-ribbon-track { display: flex; width: max-content; gap: .9rem; font-size: .68rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; animation: csRibbon 16s linear infinite; }
+    .cs-ribbon-track i { font-style: normal; color: var(--coral-deep); }
+    .prod-card.cs:hover .cs-bottle { transform: translate(-50%, -54%) rotate(6deg) scale(1.04); }
+    .prod-card.cs:hover .cs-seal { transform: translate(-50%, -50%) rotate(-12deg) scale(1.08); }
+    .prod-card.cs:hover .cs-halo, .prod-card.cs:hover .cs-light { opacity: 1; }
+    .prod-card.cs:active .cs-bottle { transform: translate(-50%, -52%) rotate(3deg) scale(.99); }
+    @keyframes csSpin { to { transform: rotate(360deg); } }
+    @keyframes csSheen { 0%, 35% { transform: translateX(-120%) skewX(-12deg); } 75%, 100% { transform: translateX(380%) skewX(-12deg); } }
+    @keyframes csTwinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: .9; transform: scale(1) rotate(45deg); } }
+    @keyframes csRibbon { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .cs-halo, .cs-sheen i, .cs-spark, .cs-ribbon-track { animation: none; } .cs-spark { opacity: .6; } }
 
-    /* ─────────────────────────────────────────────
-       HERO
-    ───────────────────────────────────────────── */
-    #hero {
-      min-height: 74vh;
-      background: var(--c-bg);
-      position: relative;
-      overflow: hidden;
-      display: block;
-      padding: 7rem var(--offset) 2rem;
-    }
+    /* ═════════ FIND ═════════ */
+    #find { position: relative; overflow: hidden; background: var(--bordeaux); color: var(--satin); padding: clamp(6rem, 11vw, 10rem) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; align-items: center; }
+    .find-label { font-size: .78rem; letter-spacing: .22em; color: var(--champagne); margin-bottom: 1.8rem; }
+    .find-h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(3rem, 6.4vw, 6.6rem); line-height: .96; letter-spacing: -.02em; }
+    .find-h2 em { font-weight: 500; color: var(--coral); }
+    .find-p { margin-top: 2rem; max-width: 44ch; color: rgba(255,248,243,.8); }
+    .find-visual { align-self: end; margin-bottom: calc(-1 * clamp(6rem, 11vw, 10rem)); }
+    .find-visual img { width: 100%; filter: brightness(0) invert(1); opacity: .9; }
 
-    /* Warm cream bg with soft blush glow */
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 70% 60% at 68% 40%,
-          rgba(242,191,202,.45) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 60% at 15% 85%,
-          rgba(201,162,84,.1) 0%, transparent 55%),
-        var(--c-bg);
-    }
-    /* Subtle noise */
-    .hero-bg::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 256px 256px;
-      opacity: .045;
-    }
+    /* ═════════ RESPONSIVE ═════════ */
+    @media (max-width: 900px) {
 
-    /* Bottle — absolutely positioned, large, behind text */
-    .hero-bottle {
-      position: absolute;
-      right: 7vw;
-      top: 7rem;
-      z-index: 1;
-      display: flex;
-      align-items: flex-start;
-    }
-    .hero-bottle img {
-      height: 66vh;
-      width: auto;
-      mix-blend-mode: multiply;
-      filter: drop-shadow(0 0 60px rgba(201,107,126,.3))
-              drop-shadow(0 20px 48px rgba(42,21,32,.1));
-      animation: floatBottle 6s ease-in-out infinite;
-    }
+      #statement { left: var(--pad); right: var(--pad); width: auto; top: auto; bottom: 7vh; transform: none; }
+      .statement-h2 { font-size: clamp(2rem, 8.6vw, 3.2rem); }
+      .statement-sub { font-size: .95rem; margin-top: 1.2rem; }
+      .btn { margin-top: 1.4rem; }
+      .intro-lady { width: 170vw; left: 22%; }
 
-    /* Text — full width, z-index over bottle */
-    .hero-text {
-      position: relative;
-      z-index: 2;
-      max-width: 58%;
-    }
-    .hero-tag {
-      font-size: .5rem;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      color: var(--c-secondary);
-      margin-bottom: 1.8rem;
-      font-family: 'Barlow Condensed', Helvetica, sans-serif;
-      font-weight: 400;
-    }
-    .hero-h1 {
-      font-size: clamp(5rem, 11vw, 14rem);
-      line-height: .88;
-      color: var(--c-placeholder);
-      text-transform: uppercase;
-      letter-spacing: -.01em;
-    }
-    .hero-h1 span { display: block; }
-    .hero-h1 .accent { color: var(--c-secondary); }
-    .hero-h1 .rose  { color: var(--c-accent-dark); }
-    .hero-h1 .thin {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 400; font-style: normal;
-      font-size: .18em;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: rgba(42,21,32,.45);
-      margin-top: .5em;
-    }
-    .hero-sub {
-      font-family: 'Barlow Condensed', Helvetica, sans-serif;
-      font-size: .65rem;
-      font-weight: 400;
-      line-height: 1.6;
-      color: rgba(42,21,32,.5);
-      max-width: 38ch;
-      margin-top: 2.2rem;
-    }
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: .8rem;
-      margin-top: 2.8rem;
-      font-size: 1.15rem;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--c-placeholder);
-      padding: 1.8rem 4.8rem;
-      border: 1px solid rgba(42,21,32,.2);
-      transition: background .25s, border-color .25s, color .25s;
-    }
-    .hero-cta:hover {
-      background: var(--c-secondary);
-      border-color: var(--c-secondary);
-      color: var(--c-accent);
-    }
-    .hero-cta:active { opacity: .75; }
-    .hero-cta:focus-visible { outline: 2px solid var(--c-secondary); outline-offset: 4px; }
-
-    /* Scroll indicator */
-    .hero-scroll {
-      position: absolute;
-      bottom: 2.5rem; left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .6rem;
-    }
-    .hero-scroll span {
-      font-size: .38rem;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-      color: rgba(42,21,32,.35);
-    }
-    .scroll-bar {
-      width: 1px; height: 3rem;
-      background: linear-gradient(to bottom, rgba(201,162,84,.6), transparent);
-      animation: scrollPulse 2.4s ease-in-out infinite;
-    }
-
-    /* ─────────────────────────────────────────────
-       ABOUT — two column
-    ───────────────────────────────────────────── */
-    #about {
-      padding: 9rem var(--offset) 4rem;
-      background: var(--c-bg);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--gutter-double);
-      align-items: center;
-      border-top: 1px solid rgba(201,107,126,.08);
-    }
-    @media (max-width: 960px) { #about { grid-template-columns: 1fr; } }
-
-    .about-tag {
-      font-family: 'Barlow Condensed', Helvetica, sans-serif;
-      font-size: 1rem; font-weight: 700;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--c-secondary); margin-bottom: 1.6rem;
-    }
-    .about-h2 {
-      font-size: clamp(4.5rem, 9vw, 13rem);
-      line-height: .88;
-      color: var(--c-accent);
-      text-transform: uppercase;
-      margin-bottom: 2.5rem;
-    }
-    .about-h2 .gold { color: var(--c-secondary); }
-    .about-body {
-      font-family: 'Barlow Condensed', Helvetica, sans-serif;
-      font-size: 1.1rem; font-weight: 400;
-      line-height: 1.7;
-      color: var(--c-placeholder);
-      max-width: 62ch;
-    }
-    .about-images {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .about-img {
-      border-radius: var(--radius);
-      overflow: hidden;
-      aspect-ratio: 1;
-    }
-    .about-img img { width:100%; height:100%; object-fit:cover; }
-
-    /* ─────────────────────────────────────────────
-       STATEMENT — large centered headline
-    ───────────────────────────────────────────── */
-    #statement {
-      padding: 9rem var(--offset);
-      background: var(--c-bg);
-      text-align: center;
-      border-top: 1px solid rgba(201,107,126,.08);
-    }
-    .statement-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem; font-weight: 700;
-      letter-spacing: .28em; text-transform: uppercase;
-      color: var(--c-secondary);
-      margin-bottom: 2rem;
-    }
-    .statement-h2 {
-      font-size: clamp(4rem, 10vw, 13rem);
-      line-height: .88;
-      color: var(--c-accent);
-      text-transform: uppercase;
-      letter-spacing: -.01em;
-    }
-    .statement-h2 .gold { color: var(--c-secondary); }
-    .statement-sub {
-      font-family: 'Barlow Condensed', Helvetica, sans-serif;
-      font-size: 1.1rem; font-weight: 400;
-      line-height: 1.7;
-      color: var(--c-placeholder);
-      max-width: 56ch;
-      margin: 3rem auto 0;
-    }
-
-    /* ─────────────────────────────────────────────
-       PRODUCTS
-    ───────────────────────────────────────────── */
-    #products {
-      padding: 9rem var(--offset);
-      background: var(--c-bg);
-      border-top: 1px solid rgba(201,107,126,.08);
-    }
-    .prod-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem; font-weight: 700;
-      letter-spacing: .28em; text-transform: uppercase;
-      color: var(--c-secondary);
-      margin-bottom: 3.5rem;
-    }
-    .prod-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--gutter);
-    }
-    @media (max-width: 700px) { .prod-grid { grid-template-columns: 1fr; } }
-
-    .prod-card {
-      border-radius: var(--radius);
-      overflow: hidden;
-      position: relative;
-      aspect-ratio: 4/5;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      cursor: pointer;
-    }
-    .prod-card-bg {
-      position: absolute; inset: 0;
-      width:100%; height:100%; object-fit:cover;
-    }
-    .prod-card-bottle {
-      position: absolute;
-      top: 8%; left: 50%;
-      transform: translateX(-50%);
-      height: 68%;
-      width: auto;
-      max-width: 80%;
-      object-fit: contain;
-      z-index: 1;
-      filter: drop-shadow(0 18px 30px rgba(163,70,90,.22));
-      transition: transform .6s cubic-bezier(.25,.46,.45,.94);
-    }
-    .prod-card:hover .prod-card-bottle { transform: translateX(-50%) translateY(-6px) scale(1.03); }
-    .prod-card-info {
-      position: relative; z-index: 2;
-      background: var(--c-bg);
-      margin: 0 1.2rem 1.2rem;
-      border-radius: 1.2rem;
-      padding: 1.4rem 2rem;
-    }
-    .prod-card-tag {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .78rem; font-weight: 700;
-      letter-spacing: .18em; text-transform: uppercase;
-      color: var(--c-secondary);
-      margin-bottom: .5rem;
-    }
-    .prod-card-name {
-      font-size: clamp(2rem, 3.5vw, 4.5rem);
-      line-height: .88;
-      color: var(--c-accent);
-      text-transform: uppercase;
-    }
-
-    /* Coming-soon card — dark */
-    .prod-card.cs .prod-card-info { background: var(--c-placeholder); }
-    .prod-card.cs .prod-card-name { color: var(--c-text-alt); }
-    .prod-card.cs .prod-card-tag  { color: var(--c-secondary); }
-    .cs-mystery {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 1;
-      text-align: center;
-    }
-    .cs-mystery-mark {
-      font-size: clamp(8rem, 18vw, 22rem);
-      line-height: 1;
-      color: rgba(250,242,236,.07);
-    }
-    .cs-mystery-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem; font-weight: 700;
-      letter-spacing: .28em; text-transform: uppercase;
-      color: rgba(250,242,236,.28);
-    }
-
-    /* ─────────────────────────────────────────────
-       FIND US
-    ───────────────────────────────────────────── */
-    #find {
-      display: grid;
-      grid-template-columns: 50% 50%;
-      background: #1C1016;
-      border-top: 1px solid rgba(201,162,84,.15);
-      overflow: hidden;
-      min-height: 68vh;
-      align-items: stretch;
-    }
-    .find-content {
-      padding: 5rem clamp(2rem, 5vw, 7rem) 5rem clamp(2rem, var(--offset), 7rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .find-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .85rem; font-weight: 700;
-      letter-spacing: .28em; text-transform: uppercase;
-      color: var(--c-secondary);
-      margin-bottom: 1.5rem;
-    }
-    .find-h2 {
-      font-size: clamp(4.5rem, 8vw, 13rem);
-      line-height: .88;
-      color: var(--c-text-alt);
-      text-transform: uppercase;
-      margin-bottom: 2.8rem;
-    }
-    .find-h2 em {
-      font-style: italic;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      color: var(--c-secondary);
-    }
-    .find-p {
-      font-family: 'Barlow Condensed', Helvetica, sans-serif;
-      font-size: clamp(1rem, 1.4vw, 1.25rem);
-      font-weight: 600;
-      line-height: 1.55;
-      color: rgba(250,242,236,.82);
-      max-width: 34ch;
-      margin-bottom: 3.5rem;
-    }
-    .find-cta {
-      display: inline-flex;
-      align-items: center;
-      align-self: flex-start;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(1.1rem, 1.6vw, 1.5rem);
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--c-text-alt);
-      background: transparent;
-      padding: 1.2rem 4rem;
-      border: 1px solid rgba(201,162,84,.5);
-      transition: background .25s, border-color .25s, color .25s;
-    }
-    .find-cta:hover {
-      background: var(--c-secondary);
-      border-color: var(--c-secondary);
-      color: #1C1016;
-    }
-    .find-cta:active { opacity: .75; }
-
-    /* Illustration panel */
-    .find-visual {
-      position: relative;
-      overflow: hidden;
-    }
-    .find-visual img {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: right bottom;
-      display: block;
-      filter: invert(1);
-      mix-blend-mode: screen;
-    }
-
-    @media (max-width: 860px) {
-      #find { grid-template-columns: 1fr; }
-      .find-content { padding: 5rem var(--offset); }
-      .find-visual { height: 55vw; min-height: 260px; }
-      .find-visual img { object-position: center top; }
-    }
-
-
-    /* ─────────────────────────────────────────────
-       FOOTER
-    ───────────────────────────────────────────── */
-    #footer {
-      padding: 4rem var(--offset);
-      background: #1C1016;
-      border-top: 1px solid rgba(201,162,84,.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 2rem;
-    }
-    .footer-logo img {
-      height: 2.4rem;
-      width: auto;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-      opacity: .5;
-      transition: opacity .3s;
-    }
-    .footer-logo:hover img { opacity: .8; }
-    .footer-links {
-      display: flex;
-      gap: 2.2rem;
-      flex-wrap: wrap;
-      font-size: .9rem;
-      letter-spacing: .16em;
-      color: rgba(250,242,236,.55);
-    }
-    .footer-links a:hover { color: var(--c-secondary); }
-    .footer-links a:focus-visible { outline: 1px solid var(--c-secondary); outline-offset: 3px; }
-    .footer-copy {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .82rem; font-weight: 400;
-      letter-spacing: .1em;
-      color: rgba(250,242,236,.45);
-    }
-
-    /* ─────────────────────────────────────────────
-       KEYFRAMES  (only transform + opacity)
-    ───────────────────────────────────────────── */
-    @keyframes floatBottle {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      42%       { transform: translateY(-18px) rotate(.5deg); }
-      72%       { transform: translateY(-8px) rotate(-.3deg); }
-    }
-    @keyframes scrollPulse {
-      0%, 100% { opacity: .3; transform: scaleY(.85); }
-      50%       { opacity: .9; transform: scaleY(1.1); }
-    }
-
-    /* ─────────────────────────────────────────────
-       REVEAL
-    ───────────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .9s cubic-bezier(.25,.46,.45,.94),
-                  transform .9s cubic-bezier(.25,.46,.45,.94);
-    }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .d1 { transition-delay: .1s; }
-    .d2 { transition-delay: .2s; }
-    .d3 { transition-delay: .3s; }
-    .d4 { transition-delay: .4s; }
-
-    /* ─────────────────────────────────────────────
-       RESPONSIVE
-    ───────────────────────────────────────────── */
-    @media (max-width: 960px) {
-      #hero { grid-template-columns: 1fr; padding-bottom: 5rem; }
-      .hero-bottle { height: 50vw; min-height: 260px; }
-      .hero-bottle img { max-height: 300px; }
-.nav-wrap { padding: 0 5vw; }
-    }
-
-    /* ─────────────────────────────────────────────
-       LANGUAGE SELECTOR
-    ───────────────────────────────────────────── */
-    .lang-selector { position: relative; margin-left: 1.5rem; }
-    .lang-current {
-      background: none; border: 1px solid rgba(201,107,126,.3);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .92rem; font-weight: 600; letter-spacing: .18em;
-      color: var(--c-accent); cursor: pointer;
-      padding: .7rem 1.4rem;
-      transition: border-color .2s, color .2s;
-      display: flex; align-items: center; gap: .6rem;
-    }
-    .lang-current:hover { border-color: var(--c-secondary); color: var(--c-secondary); }
-    .lang-current svg { width: .8rem; height: .8rem; opacity: .6; transition: transform .2s; }
-    .lang-selector.open .lang-current svg { transform: rotate(180deg); }
-    .lang-dropdown {
-      position: absolute; top: calc(100% + .6rem); right: 0;
-      background: var(--c-bg);
-      border: 1px solid rgba(201,162,84,.25);
-      min-width: 220px; list-style: none;
-      opacity: 0; pointer-events: none;
-      transform: translateY(-6px);
-      transition: opacity .2s, transform .2s;
-      z-index: 300;
-    }
-    .lang-selector.open .lang-dropdown { opacity: 1; pointer-events: all; transform: none; }
-    .lang-dropdown li:not(:last-child) { border-bottom: 1px solid rgba(201,162,84,.1); }
-    .lang-option {
-      width: 100%; background: none; border: none; text-align: left;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .85rem; font-weight: 600; letter-spacing: .14em;
-      color: var(--c-placeholder); cursor: pointer;
-      padding: 1rem 1.6rem;
-      display: flex; align-items: center; gap: 1rem;
-      transition: color .15s, background .15s;
-    }
-    .lang-option span { font-weight: 400; color: var(--c-secondary); letter-spacing: .05em; font-size: .78rem; }
-    .lang-option:hover { color: var(--c-accent); background: rgba(201,107,126,.04); }
-    .lang-option.active { color: var(--c-accent); }
-    .lang-option.active::after { content: ''; display: block; width: .4rem; height: .4rem; border-radius: 50%; background: var(--c-secondary); margin-left: auto; }
-
-    /* ─────────────────────────────────────────────
-       LANGUAGE MODAL
-    ───────────────────────────────────────────── */
-    #lang-modal {
-      position: fixed; inset: 0; z-index: 500;
-      background: rgba(28,16,22,.6);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity .35s ease;
-    }
-    #lang-modal.visible { opacity: 1; pointer-events: all; }
-    .lang-modal-card {
-      background: var(--c-bg);
-      border: 1px solid rgba(201,162,84,.2);
-      padding: 3.5rem 3rem 2.5rem;
-      max-width: 520px; width: 92%;
-      text-align: center;
-    }
-    .lang-modal-logo { height: 4.5rem; margin: 0 auto 2rem; }
-    .lang-modal-tagline {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .9rem; font-weight: 400; letter-spacing: .28em;
-      text-transform: uppercase; color: var(--c-secondary);
-      margin-bottom: 2.2rem;
-    }
-    .lang-modal-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem;
-      margin-bottom: 1.8rem;
-    }
-    .lang-modal-btn {
-      display: flex; flex-direction: column; align-items: center; gap: .4rem;
-      padding: 1.5rem .8rem;
-      background: none; border: 1px solid rgba(201,162,84,.18); cursor: pointer;
-      transition: border-color .2s, background .2s;
-    }
-    .lang-modal-btn:hover { border-color: var(--c-secondary); background: rgba(201,162,84,.05); }
-    .lang-modal-btn strong {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem; letter-spacing: .06em; color: var(--c-placeholder);
-      transition: color .2s;
-    }
-    .lang-modal-btn span {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .9rem; font-weight: 400; letter-spacing: .1em;
-      text-transform: uppercase; color: var(--c-secondary);
-    }
-    .lang-modal-btn:hover strong { color: var(--c-accent); }
-    #lang-modal-skip {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .8rem; letter-spacing: .16em; text-transform: uppercase;
-      color: rgba(42,21,32,.3); cursor: pointer;
-      transition: color .2s; display: inline-block;
-    }
-    #lang-modal-skip:hover { color: var(--c-accent); }
-
-    /* ── LANGUAGE MODAL — MOBILE ── */
-    @media (max-width: 480px) {
-      .lang-modal-card { padding: 1.8rem 1.2rem 1.5rem; max-height: 92vh; overflow-y: auto; }
-      .lang-modal-logo { height: 3rem; margin-bottom: 1rem; }
-      .lang-modal-tagline { font-size: .72rem; margin-bottom: 1rem; }
-      .lang-modal-grid { gap: .4rem; margin-bottom: 1rem; }
-      .lang-modal-btn { padding: .85rem .3rem; gap: .2rem; }
-      .lang-modal-btn strong { font-size: 1.5rem; }
-      .lang-modal-btn span { font-size: .68rem; letter-spacing: .05em; }
-      #lang-modal-skip { font-size: .72rem; }
-    }
-
-    /* ═══════════════════════════════════════════
-       HAMBURGER & MOBILE NAV
-    ═══════════════════════════════════════════ */
-    .nav-hamburger {
-      display: none;
-      background: none; border: none; cursor: pointer;
-      padding: .5rem; flex-direction: column; gap: 5px;
-      z-index: 600; position: relative;
-      color: var(--c-accent);
-    }
-    .ham-line {
-      display: block;
-      width: 24px; height: 1.5px;
-      background: currentColor;
-      transition: transform .3s cubic-bezier(.25,.46,.45,.94), opacity .3s;
-      transform-origin: center;
-    }
-    .nav-hamburger.is-open .ham-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .nav-hamburger.is-open .ham-line:nth-child(2) { transform: translateY(-6.5px) rotate(-45deg); }
-
-    .mob-menu {
-      position: fixed; inset: 0; z-index: 500;
-      background: #1C1016;
-      display: flex; flex-direction: column;
-      padding: 6.5rem 2rem 3rem;
-      opacity: 0; pointer-events: none;
-      transform: translateY(-8px);
-      transition: opacity .3s ease, transform .3s ease;
-      overflow-y: auto;
-    }
-    .mob-menu.is-open { opacity: 1; pointer-events: all; transform: none; }
-    .mob-menu-links { display: flex; flex-direction: column; flex: 1; }
-    .mob-menu-links a {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.6rem, 12vw, 4rem);
-      letter-spacing: .05em; text-transform: uppercase;
-      color: rgba(250,242,236,.75);
-      border-bottom: 1px solid rgba(201,162,84,.12);
-      padding: .85rem 0;
-      transition: color .2s, padding-left .2s;
-      display: block;
-    }
-    .mob-menu-links a:hover { color: var(--c-secondary); padding-left: .5rem; }
-    .mob-lang-row {
-      display: flex; flex-wrap: wrap; gap: .5rem;
-      padding-top: 2rem; margin-top: auto;
-      border-top: 1px solid rgba(201,162,84,.1);
-    }
-    .mob-lang-btn {
-      background: none; border: 1px solid rgba(201,162,84,.2);
-      color: rgba(250,242,236,.45);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .8rem; font-weight: 700; letter-spacing: .14em;
-      padding: .55rem 1rem; cursor: pointer;
-      transition: border-color .2s, color .2s, background .2s;
-    }
-    .mob-lang-btn.active, .mob-lang-btn:hover {
-      border-color: var(--c-secondary); color: rgba(250,242,236,.9);
-      background: rgba(201,162,84,.06);
-    }
-
-    /* ═══════════════════════════════════════════
-       RESPONSIVE — ≤ 768px
-    ═══════════════════════════════════════════ */
-    @media (max-width: 768px) {
-      :root { --offset: 1.4rem; }
-      .nav-links, .lang-selector { display: none !important; }
-      .nav-hamburger { display: flex; }
-
-      #hero { padding: 7rem 1.4rem 3rem; }
-      .hero-text { max-width: 100%; }
-      .hero-h1 { font-size: clamp(2.6rem, 13vw, 5rem); }
-      .hero-bottle { right: 0; left: 0; justify-content: center; top: auto; bottom: 1.5rem; opacity: 1; }
-      .hero-bottle img { height: 72vw; }
-      .hero-sub { font-size: .9rem; max-width: 100%; }
-      .hero-cta { padding: 1.2rem 2.8rem; font-size: .95rem; margin-top: 2rem; }
-
-      #about { padding: 4rem 1.4rem 3rem; gap: 2rem; }
-      #statement { padding: 5rem 1.4rem; }
-      .statement-h2 { font-size: clamp(2.8rem, 14vw, 6rem); }
-      .statement-sub { font-size: .95rem; }
-
-      #products { padding: 4rem 1.4rem; }
+      #about { grid-template-columns: 1fr; }
+      .about-text { position: static; }
       .prod-grid { grid-template-columns: 1fr; }
-
-      #find { grid-template-columns: 1fr; min-height: unset; }
-      .find-content { padding: 4rem 1.4rem; }
-      .find-visual { height: 60vw; min-height: 200px; }
-      .find-h2 { font-size: clamp(2.8rem, 14vw, 6rem); }
-      .find-visual img { object-position: center bottom; }
-
-      #footer { padding: 2.5rem 1.4rem; flex-direction: column; align-items: flex-start; gap: 1.4rem; }
-      .footer-links { gap: 1.4rem; font-size: .82rem; }
-      .footer-copy { font-size: .78rem; }
+      .prod-card.cs { min-height: 440px; }
+      .cs-bottle { width: min(52%, 240px); }
+      .prod-card.rose { min-height: 560px; }
+      .prod-card.rose .prod-card-info { max-width: none; }
+      .prod-card-bottle { left: 50%; right: auto; top: 6%; width: min(78%, 420px); transform: translateX(-50%); }
+      .prod-card.rose:hover .prod-card-bottle, .prod-card.rose:active .prod-card-bottle { transform: translateX(-50%) rotate(-5deg); }
+      #find { grid-template-columns: 1fr; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hero { height: auto; }
+      .intro-stage { position: relative; height: 100svh; }
+      .intro-title, .intro-lady, .intro-veil, .scroll-cue, .glints { display: none; }
+      .scroll-cue i::after { animation: none; }
+      .about-img img { transform: none; }
+    }
+    /* readability: sturdier Bodoni hairlines at display sizes */
+    .intro-title .line2 { font-optical-sizing: none; font-variation-settings: 'opsz' 20; }
+    .statement-h2, .about-h2, .prod-card-name, .find-h2, .loader-pct, .intro-title .subtitle { font-optical-sizing: none; font-variation-settings: 'opsz' 22; }
+    .statement-cta { margin-top: 2.2rem; }
+    .find-content .btn { margin-top: 2.2rem; }
+    .statement-label, .find-label { font-weight: 500; letter-spacing: .16em; }
+    .prod-card-tag { font-weight: 500; }
   </style>
 </head>
-<body>
+<body class="is-loading" data-nav-manual>
+
+  <!-- ══════════ LOADER ══════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img class="loader-logo" src="brand_assets/Miss Chill Logo.webp" alt="" width="350" height="100">
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p class="loader-pct"><span id="loader-num">0</span>%</p>
+    </div>
+  </div>
 
   <!-- ══════════ NAV ══════════ -->
   <nav id="nav">
-    <a href="#" class="nav-logo" aria-label="Miss Chill home">
-      <img src="brand_assets/Miss Chill Logo.webp" alt="Miss Chill" width="350" height="100">
-    </a>
     <div class="nav-links" aria-label="Navigation">
       <a href="#about" data-i18n="nav.story">Story</a>
       <a href="#products" data-i18n="nav.products">Products</a>
       <a href="personaliseren.html" data-i18n="nav.personalize">Personaliseren</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
-      <a href="vind-een-verdeler.html" data-i18n="nav.find_us">Find Us</a>
     </div>
-    <div class="lang-selector" role="navigation" aria-label="Language">
-      <button class="lang-current" aria-haspopup="listbox" aria-label="Select language">
-        <span class="lang-current-code">EN</span>
-        <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
+    <a href="#" class="nav-logo" aria-label="Miss Chill home">
+      <img src="brand_assets/Miss Chill Logo.webp" alt="Miss Chill" width="350" height="100">
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="contact.html" data-i18n="nav.contact">Contact</a>
+        <a href="vind-een-verdeler.html" data-i18n="nav.find_us">Find Us</a>
+      </div>
+      <div class="lang-selector" role="navigation" aria-label="Language">
+        <button class="lang-current" aria-haspopup="listbox" aria-label="Select language">
+          <span class="lang-current-code">EN</span>
+          <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
+        </button>
+        <ul class="lang-dropdown" role="listbox">
+          <li><button class="lang-option" data-lang="en" role="option">EN <span>English</span></button></li>
+          <li><button class="lang-option" data-lang="nl" role="option">NL <span>Nederlands</span></button></li>
+          <li><button class="lang-option" data-lang="fr" role="option">FR <span>Français</span></button></li>
+          <li><button class="lang-option" data-lang="de" role="option">DE <span>Deutsch</span></button></li>
+          <li><button class="lang-option" data-lang="es" role="option">ES <span>Español</span></button></li>
+          <li><button class="lang-option" data-lang="it" role="option">IT <span>Italiano</span></button></li>
+          <li><button class="lang-option" data-lang="et" role="option">ET <span>Eesti</span></button></li>
+          <li><button class="lang-option" data-lang="pt" role="option">PT <span>Português</span></button></li>
+        </ul>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
       </button>
-      <ul class="lang-dropdown" role="listbox">
-        <li><button class="lang-option" data-lang="en" role="option">EN <span>English</span></button></li>
-        <li><button class="lang-option" data-lang="nl" role="option">NL <span>Nederlands</span></button></li>
-        <li><button class="lang-option" data-lang="fr" role="option">FR <span>Français</span></button></li>
-        <li><button class="lang-option" data-lang="de" role="option">DE <span>Deutsch</span></button></li>
-        <li><button class="lang-option" data-lang="es" role="option">ES <span>Español</span></button></li>
-        <li><button class="lang-option" data-lang="it" role="option">IT <span>Italiano</span></button></li>
-        <li><button class="lang-option" data-lang="et" role="option">ET <span>Eesti</span></button></li>
-        <li><button class="lang-option" data-lang="pt" role="option">PT <span>Português</span></button></li>
-      </ul>
     </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-      <span class="ham-line"></span>
-      <span class="ham-line"></span>
-    </button>
   </nav>
 
   <!-- ══════════ MOBILE MENU ══════════ -->
@@ -855,119 +265,114 @@
     </div>
   </div>
 
-  <!-- ══════════ HERO ══════════ -->
+  <!-- ══════════ HERO / INTRO ══════════ -->
   <section id="hero" aria-labelledby="hero-h1">
-    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="intro-stage">
 
-    <div class="hero-text">
-      <h1 class="hero-h1" id="hero-h1">
-        <span class="rose" data-i18n="hero.line1">REDEFINING</span>
-        <span class="accent" data-i18n="hero.line2">SOPHISTICATION.</span>
-        <span class="thin" data-i18n="hero.subtitle">THE ART OF ALCOHOL-FREE ELEGANCE.</span>
+      <div class="glints" aria-hidden="true"></div>
+
+      <h1 class="intro-title" id="hero-h1">
+        <span class="line1" data-i18n="hero.line1">REDEFINING</span>
+        <span class="line2-mask"><span class="line2" data-i18n="hero.line2" data-split data-fit>SOPHISTICATION.</span></span>
+        <span class="subtitle" data-i18n="hero.subtitle">THE ART OF ALCOHOL-FREE ELEGANCE.</span>
       </h1>
-      <a href="#products" class="hero-cta">
-        <span data-i18n="hero.cta">Discover</span> &nbsp;→
-      </a>
-    </div>
 
-    <div class="hero-bottle" aria-hidden="true">
-      <img src="brand_assets/miss-chill-front.webp" alt="" width="1745" height="1800">
-    </div>
+      <canvas id="bottle-canvas" aria-hidden="true"></canvas>
+      <img class="bottle-fallback" src="brand_assets/miss-chill-front-1000.webp" srcset="brand_assets/miss-chill-front-600.webp 600w, brand_assets/miss-chill-front-1000.webp 1000w, brand_assets/miss-chill-front.webp 1745w" sizes="(max-width: 760px) 80vw, 40vw" alt="Miss Chill Rosé fles" width="1745" height="1800">
 
+      <div id="statement" aria-labelledby="statement-h2">
+        <p class="statement-label" data-i18n="statement.label">A NEW TRADITION · ALC. FREE</p>
+        <h2 class="statement-h2" id="statement-h2">
+          <span class="l1" data-i18n="statement.line1" data-split data-scatter>WITHOUT ALCOHOL.</span>
+          <span class="l2" data-i18n="statement.line2" data-split data-scatter>NEVER WITHOUT CHARACTER.</span>
+        </h2>
+        <p class="statement-sub" data-i18n="statement.sub">Alc. Free. 100% Character. Miss Chill brings you the spirit of celebration without compromise, with sophisticated aromas and a soft sweet touch for a taste that is unmistakably refined.</p>
+        <a href="#products" class="btn statement-cta">
+          <span data-i18n="hero.cta">Discover</span>
+          <svg viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4"/></svg>
+        </a>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
+
+      <div class="intro-lady" aria-hidden="true">
+        <img src="brand_assets/MISS CHILL FINAL2.webp" alt="" width="1775" height="1068">
+      </div>
+      <div class="intro-veil" aria-hidden="true"></div>
+    </div>
   </section>
 
   <!-- ══════════ ABOUT ══════════ -->
   <section id="about" aria-labelledby="about-h2">
-    <div class="reveal">
+    <div class="about-text">
       <p class="about-tag" data-i18n="about.label">De oorsprong van Miss Chill</p>
       <h2 class="about-h2" id="about-h2">
-        <span data-i18n="about.heading1">Effortlessly</span><br>
-        <span class="gold" data-i18n="about.heading2">Refined.</span>
+        <span data-i18n="about.heading1">Effortlessly</span>
+        <span class="l2" data-i18n="about.heading2">Refined.</span>
       </h2>
       <p class="about-body" data-i18n-html="about.body">
         Na tien jaar Sir Chill hebben de makers besloten hun heer te vergezellen van een zeer galante, maar bijzondere dame: Miss Chill.<br><br>Miss Chill biedt een bijzonder genietmoment op alcoholvrije basis. Met toetsen van vanille, amandel, mandarijn en het aroma van de tabaksplant, wordt het geheel overgoten met een verfijnd zoet accent. Het is een uiterst geschikt alternatief dat zowel puur als in de mix met Sir Chill Gin uitstekend tot zijn recht komt.<br><br>Genieten kent voortaan geen grenzen meer.
       </p>
     </div>
-    <div class="about-images reveal d1" aria-hidden="true">
-      <div class="about-img"><img src="brand_assets/BAR.webp" alt="Bar" width="1633" height="2048" loading="lazy"></div>
-      <div class="about-img"><img src="brand_assets/GIN.webp" alt="Gin" width="1840" height="2304" loading="lazy"></div>
-      <div class="about-img"><img src="brand_assets/STREET.webp" alt="Street" width="2390" height="1792" loading="lazy"></div>
-      <div class="about-img"><img src="brand_assets/SIPPIN.webp" alt="Sippin" width="1637" height="2048" loading="lazy"></div>
+    <div class="about-images">
+      <figure class="about-img"><img src="brand_assets/BAR-800.webp" srcset="brand_assets/BAR-800.webp 800w, brand_assets/BAR.webp 1633w" sizes="(max-width: 760px) 92vw, 40vw" alt="Bartender serveert een roze cocktail" width="1633" height="2048" loading="lazy" data-parallax=".06"></figure>
+      <figure class="about-img"><img src="brand_assets/GIN-800.webp" srcset="brand_assets/GIN-800.webp 800w, brand_assets/GIN.webp 1840w" sizes="(max-width: 760px) 92vw, 40vw" alt="Miss Chill fles met een glas" width="1840" height="2304" loading="lazy" data-parallax="-.05"></figure>
+      <figure class="about-img"><img src="brand_assets/STREET-800.webp" srcset="brand_assets/STREET-800.webp 800w, brand_assets/STREET.webp 2390w" sizes="(max-width: 760px) 92vw, 40vw" alt="Miss Chill fles op een rots" width="2390" height="1792" loading="lazy" data-parallax=".05"></figure>
+      <figure class="about-img"><img src="brand_assets/SIPPIN-800.webp" srcset="brand_assets/SIPPIN-800.webp 800w, brand_assets/SIPPIN.webp 1637w" sizes="(max-width: 760px) 92vw, 40vw" alt="Vrouw die van een drankje nipt" width="1637" height="2048" loading="lazy" data-parallax="-.06"></figure>
     </div>
-  </section>
-
-  <!-- ══════════ STATEMENT ══════════ -->
-  <section id="statement" aria-labelledby="statement-h2">
-    <p class="statement-label reveal" data-i18n="statement.label">A NEW TRADITION · ALC. FREE</p>
-    <h2 class="statement-h2 reveal d1" id="statement-h2">
-      <span data-i18n="statement.line1">ZONDER ALCOHOL.</span><br>
-      <span class="gold" data-i18n="statement.line2">NOOIT ZONDER KARAKTER.</span>
-    </h2>
-    <p class="statement-sub reveal d2" data-i18n="statement.sub">
-      Alc. Free. 100% Character. Miss Chill brings you the spirit of celebration without compromise, crafted with rose botanicals and soft fruit notes for a taste that is unmistakably refined.
-    </p>
   </section>
 
   <!-- ══════════ PRODUCTS ══════════ -->
   <section id="products" aria-labelledby="prod-h">
-    <p class="prod-label reveal" data-i18n="products.label">OUR COLLECTION · ALC. FREE</p>
+    <p class="prod-label" data-i18n="products.label">OUR COLLECTION · ALC. FREE</p>
     <div class="prod-grid">
-
-      <!-- Product 01 — Miss Chill Rosé -->
-      <a href="misschill-rose.html" class="prod-card reveal d1" aria-label="Bekijk product: Miss Chill Alc. Free Rosé">
-        <img class="prod-card-bg"
-             src="https://placehold.co/800x1067/F2BFCA/F2BFCA"
-             alt="" width="800" height="1067" loading="lazy">
-        <img class="prod-card-bottle"
-             src="brand_assets/miss-chill-front.webp"
-             alt="Miss Chill Rosé fles"
-             width="1745" height="1800" loading="lazy">
+      <a href="misschill-rose.html" class="prod-card rose" aria-label="Bekijk product: Miss Chill Alc. Free Rosé">
+        <img class="prod-card-bottle" src="brand_assets/miss-chill-front-1000.webp" srcset="brand_assets/miss-chill-front-600.webp 600w, brand_assets/miss-chill-front-1000.webp 1000w, brand_assets/miss-chill-front.webp 1745w" sizes="(max-width: 760px) 78vw, 36vw" alt="Miss Chill Rosé fles" width="1745" height="1800" loading="lazy">
         <div class="prod-card-info">
           <p class="prod-card-tag" data-i18n="products.card1_tag">Sweet Aromas · Available Now</p>
           <p class="prod-card-name" id="prod-h">Miss Chill Alc. Free<br>Rosé</p>
+          <span class="prod-card-more"><span data-i18n="hero.cta">Discover</span><svg viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4"/></svg></span>
         </div>
       </a>
-
-      <!-- Product 02 — Coming Soon -->
-      <div class="prod-card cs reveal d2">
-        <img class="prod-card-bg"
-             src="https://placehold.co/800x1067/221219/221219"
-             alt="" width="800" height="1067" loading="lazy">
-        <div class="cs-mystery" aria-hidden="true">
-          <div class="cs-mystery-mark">?</div>
-          <p class="cs-mystery-label" data-i18n="products.card2_cs">Coming Soon</p>
+      <div class="prod-card cs">
+        <div class="cs-stage" aria-hidden="true">
+          <div class="cs-halo"></div>
+          <div class="cs-bottle">
+            <img class="cs-silhouette" src="brand_assets/miss-chill-front-600.webp" alt="" width="1745" height="1800" loading="lazy">
+            <div class="cs-sheen"><i></i></div>
+            <span class="cs-seal">?</span>
+          </div>
+          <i class="cs-spark" style="--x:16%;--y:20%;--d:0s"></i>
+          <i class="cs-spark" style="--x:82%;--y:16%;--d:1.1s"></i>
+          <i class="cs-spark" style="--x:24%;--y:62%;--d:2.2s"></i>
+          <i class="cs-spark" style="--x:76%;--y:54%;--d:.6s"></i>
+          <i class="cs-spark" style="--x:52%;--y:8%;--d:1.7s"></i>
+          <div class="cs-light"></div>
         </div>
+        <div class="cs-ribbon" aria-hidden="true"><div class="cs-ribbon-track"><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i><span data-i18n="products.card2_cs">Coming Soon</span><i>✦</i></div></div>
         <div class="prod-card-info">
           <p class="prod-card-tag" data-i18n="products.card2_tag">Coming Soon · Alc. Free · Launching Soon</p>
           <p class="prod-card-name" data-i18n-html="products.card2_name">Something<br>New</p>
         </div>
       </div>
-
     </div>
   </section>
 
   <!-- ══════════ FIND US ══════════ -->
   <section id="find" aria-labelledby="find-h2">
-
-    <!-- Left: text -->
     <div class="find-content">
-      <p class="find-label reveal" data-i18n="find.label">Find Us · Locations</p>
-      <h2 class="find-h2 reveal d1" id="find-h2" data-i18n-html="find.h2">
-        WHERE TO<br>FIND<br><em>MISS CHILL</em>
-      </h2>
-      <p class="find-p reveal d2" data-i18n="find.desc">
-        Our spirits are available at select boutiques and specialty stores across Belgium. Not for purchase online. Discover the full experience in store.
-      </p>
-      <a href="vind-een-verdeler.html" class="find-cta reveal d3" data-i18n="nav.find_us">Vind Ons</a>
+      <p class="find-label" data-i18n="find.label">Find Us · Locations</p>
+      <h2 class="find-h2" id="find-h2" data-i18n-html="find.h2">WHERE TO<br>FIND<br><em>MISS CHILL</em></h2>
+      <p class="find-p" data-i18n="find.desc">Our spirits are available at select boutiques and specialty stores across Belgium. Not for purchase online. Discover the full experience in store.</p>
+      <a href="vind-een-verdeler.html" class="btn">
+        <span data-i18n="nav.find_us">Vind Ons</span>
+        <svg viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4"/></svg>
+      </a>
     </div>
-
-    <!-- Right: illustration -->
     <div class="find-visual" aria-hidden="true">
       <img src="brand_assets/MISS CHILL FINAL2.webp" alt="" width="1775" height="1068" loading="lazy">
     </div>
-
   </section>
-
 
   <!-- ══════════ FOOTER ══════════ -->
   <footer id="footer">
@@ -1004,73 +409,278 @@
     </div>
   </div>
 
+  <!-- ══════════ PAGE SCRIPT (text, scroll choreography) ══════════ -->
   <script>
-    // Nav glass on scroll
+  (function () {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const range = (p, a, b) => clamp((p - a) / (b - a));
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    window.MC = { clamp, range, easeOut, easeInOut, reduced, p: 0 };
+
+    /* ── split text into letters (re-run after every translation) ── */
+    function rand(seed) { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
+    function split(el) {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      el.innerHTML = '';
+      let i = 0;
+      text.split(' ').forEach((word, wi, arr) => {
+        const w = document.createElement('span');
+        w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        for (const c of word) {
+          const s = document.createElement('span');
+          s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', i);
+          const r = i + text.length * 7;
+          s._dx = (rand(r) - .5) * 70; s._dy = (rand(r + 1) - .5) * 80; s._rot = (rand(r + 2) - .5) * 80;
+          s._delay = rand(r + 3) * .55; s._sc = .4 + rand(r + 4) * 1.4;
+          w.appendChild(s); i++;
+        }
+        el.appendChild(w);
+        if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+    }
+    function fit(el) {
+      el.style.fontSize = '';
+      const max = window.innerWidth * (innerWidth < 900 ? .9 : .84);
+      const w = el.scrollWidth;
+      if (w > max) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * max / w) + 'px';
+    }
+    function prepareText() {
+      document.querySelectorAll('[data-split]').forEach(split);
+      document.querySelectorAll('[data-fit]').forEach(fit);
+      scatter = [...document.querySelectorAll('[data-scatter] .ch')];
+      render(true);
+    }
+    let scatter = [];
+    const prevHook = window._onI18nUpdate;
+    window._onI18nUpdate = function () { if (typeof prevHook === 'function') prevHook(); prepareText(); };
+
+    /* ── gold glints ── */
+    const glints = document.querySelector('.glints');
+    const star = '<svg viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10C5.2 9.4 9.4 5.2 10 0z"/></svg>';
+    for (let i = 0; i < 14; i++) {
+      const g = document.createElement('span');
+      g.className = 'glint'; g.innerHTML = star;
+      g.style.cssText = `left:${(rand(i) * 92 + 4).toFixed(1)}%;top:${(rand(i + 50) * 86 + 6).toFixed(1)}%;--s:${(6 + rand(i + 9) * 16).toFixed(0)}px;--d:${(3 + rand(i + 3) * 4).toFixed(1)}s;--delay:${(rand(i + 7) * 5).toFixed(1)}s`;
+      glints.appendChild(g);
+    }
+
+    /* ── scroll choreography ── */
+    const hero = document.getElementById('hero');
+    const title = document.querySelector('.intro-title');
+    const statement = document.getElementById('statement');
+    const label = statement.querySelector('.statement-label');
+    const sub = statement.querySelector('.statement-sub');
+    const cta = statement.querySelector('.statement-cta');
+    const lady = document.querySelector('.intro-lady');
+    const veil = document.querySelector('.intro-veil');
+    const cue = document.querySelector('.scroll-cue');
     const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    }, { passive: true });
+    const parallax = [...document.querySelectorAll('[data-parallax]')];
 
-    // Reveal on scroll
-    const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
-    reveals.forEach(el => io.observe(el));
+    let target = 0, current = 0, last = -1;
+    function measure() {
+      const max = hero.offsetHeight - innerHeight;
+      target = reduced ? .55 : clamp((scrollY - hero.offsetTop) / max);
+    }
 
-    // Mobile menu
-    (function() {
-      const btn = document.getElementById('nav-hamburger');
-      const menu = document.getElementById('mob-menu');
-      if (!btn || !menu) return;
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const open = menu.classList.toggle('is-open');
-        btn.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', String(open));
-        menu.setAttribute('aria-hidden', String(!open));
-        document.body.style.overflow = open ? 'hidden' : '';
-      });
-      menu.querySelectorAll('.mob-menu-links a').forEach(function(a) {
-        a.addEventListener('click', function() {
-          menu.classList.remove('is-open');
-          btn.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-          menu.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-        });
-      });
-      function updateMobLang() {
-        var lang = (typeof i18next !== 'undefined' && i18next.isInitialized)
-          ? i18next.language.split('-')[0]
-          : (localStorage.getItem('miss-chill-lang') || 'en');
-        menu.querySelectorAll('.mob-lang-btn').forEach(function(b) {
-          b.classList.toggle('active', b.dataset.lang === lang);
-        });
+    function render(force) {
+      const p = current;
+      if (!force && Math.abs(p - last) < .00005) return;
+      last = p;
+      MC.p = p;
+
+      // title: drifts up & fades as the bottle takes the stage
+      const tOut = easeInOut(range(p, .26, .4));
+      title.style.transform = `translate3d(0, ${-tOut * 12}vh, 0) scale(${1 - tOut * .06})`;
+      title.style.opacity = 1 - tOut;
+      cue.style.opacity = 1 - range(p, 0, .05);
+
+      // statement letters fly in from everywhere, then the block leaves
+      const s = range(p, .36, .6);
+      const out = easeInOut(range(p, .72, .8));
+      for (const c of scatter) {
+        const e = easeOut(clamp((s - c._delay * .7) / .45));
+        const k = 1 - e;
+        c.style.transform = `translate3d(${c._dx * k}vw, ${c._dy * k}vh, 0) rotate(${c._rot * k}deg) scale(${1 + (c._sc - 1) * k})`;
+        c.style.opacity = e;
       }
-      menu.querySelectorAll('.mob-lang-btn').forEach(function(b) {
-        b.addEventListener('click', function() {
-          if (typeof setLanguage === 'function') setLanguage(b.dataset.lang);
-          menu.classList.remove('is-open');
-          btn.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-          menu.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-        });
-      });
-      var prevHook = window._onI18nUpdate;
-      window._onI18nUpdate = function() {
-        if (typeof prevHook === 'function') prevHook();
-        updateMobLang();
-      };
-      setTimeout(updateMobLang, 300);
-    })();
+      label.style.opacity = range(p, .4, .48);
+      const subIn = easeOut(range(p, .55, .64));
+      sub.style.opacity = subIn; sub.style.transform = `translate3d(0, ${(1 - subIn) * 20}px, 0)`;
+      cta.style.opacity = easeOut(range(p, .6, .67));
+      statement.style.opacity = 1 - out;
+      statement.style.transform = innerWidth < 900 ? `translate3d(0, ${-out * 8}vh, 0)` : `translate3d(0, calc(-50% - ${out * 8}vh), 0)`;
+      statement.classList.toggle('live', p > .58 && p < .76);
+
+      // the lady rises, then we dive into her
+      const rise = easeOut(range(p, .74, .86));
+      const dive = Math.pow(range(p, .85, 1), 2.2);
+      lady.style.transform = `translate3d(-50%, ${(1 - rise) * 105}%, 0) scale(${1 + dive * 5.5})`;
+      veil.style.opacity = range(p, .88, .99);
+
+      nav.classList.toggle('on-light', scrollY > hero.offsetTop + hero.offsetHeight - innerHeight * .6);
+    }
+
+    function parallaxTick() {
+      const vh = innerHeight;
+      for (const img of parallax) {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const k = ((r.top + r.height / 2) - vh / 2) / vh;
+        img.style.transform = `translate3d(0, ${k * parseFloat(img.dataset.parallax) * 100}%, 0) scale(1.12)`;
+      }
+    }
+
+    function loop() {
+      measure();
+      current += (target - current) * (reduced ? 1 : .09);
+      if (Math.abs(target - current) < .0001) current = target;
+      render();
+      if (!reduced) parallaxTick();
+      requestAnimationFrame(loop);
+    }
+
+    addEventListener('resize', () => { document.querySelectorAll('[data-fit]').forEach(fit); render(true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(prepareText); else prepareText();
+    prepareText();
+    requestAnimationFrame(loop);
+  })();
   </script>
 
+  <!-- ══════════ 3D BOTTLE ══════════ -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { setupStage, loadBottle } from './assets/bottle.js';
+
+    const canvas = document.getElementById('bottle-canvas');
+    const stage = document.querySelector('.intro-stage');
+    const fill = document.getElementById('loader-fill');
+    const num = document.getElementById('loader-num');
+    const { clamp, range, easeInOut, reduced } = window.MC;
+
+    let shown = 0;
+    function setProgress(v) {
+      shown = Math.max(shown, v);
+      fill.style.transform = `scaleX(${shown})`;
+      num.textContent = Math.round(shown * 100);
+    }
+    function finishLoading() {
+      setProgress(1);
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('done');
+        document.body.classList.remove('is-loading');
+        document.body.classList.add('ready');
+      }, 350);
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      document.documentElement.classList.add('no-webgl');
+      finishLoading();
+    }
+
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene();
+      setupStage(renderer, scene);
+
+      const camera = new THREE.PerspectiveCamera(30, 1, .01, 50);
+      camera.position.set(0, 0, 1);
+
+
+      const rig = new THREE.Group();   // scroll-driven transform
+      const pivot = new THREE.Group(); // centres the model
+      rig.add(pivot); scene.add(rig);
+
+      let bottleH = .18;
+      loadBottle({ onProgress: v => setProgress(v * .95) }).then(({ model, height }) => {
+        bottleH = height;
+        pivot.add(model);
+        resize();
+        finishLoading();
+      }).catch(err => {
+        console.error(err);
+        document.documentElement.classList.add('no-webgl');
+        finishLoading();
+      });
+
+      // fake progress when content-length is unknown
+      const fake = setInterval(() => { if (shown < .9) setProgress(shown + .02); else clearInterval(fake); }, 120);
+
+      let visH = 1, visW = 1, mobile = false;
+      function resize() {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+        visW = visH * camera.aspect;
+        mobile = w < 900;
+      }
+      addEventListener('resize', resize); resize();
+
+      // keyframes: p, x (fraction of width), y (fraction of height), size (fraction of height), rotY, rotZ, rotX
+      const lerp = (a, b, t) => a + (b - a) * t;
+      function pose(p) {
+        const K = mobile ? [
+          [0,   0,  -.95, .3,  -1.4,  .5, .1],
+          [.28, 0,   .02, .32,  5.9, -.18, 0],
+          [.44, 0,   .22, .27,  6.6,  .04, 0],
+          [.7,  0,   .23, .27,  7.2,  .02, 0],
+          [.81, .6,  1.0, .3,   8.4, -1.0, 0]
+        ] : [
+          [0,   0,  -.95, .52, -1.4,  .5, .1],
+          [.28, 0,   .0,  .6,   5.9, -.2,  0],
+          [.44, .22, .0,  .62,  6.6,  .04, 0],
+          [.7,  .23, .02, .62,  7.25, .02, 0],
+          [.81, .7,  .85, .55,  8.4, -1.0, 0]
+        ];
+        let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
+        const a = K[i], b = K[i + 1];
+        const t = easeInOut(clamp((p - a[0]) / (b[0] - a[0])));
+        return a.map((v, j) => j === 0 ? p : lerp(v, b[j], t));
+      }
+
+      let mx = 0, my = 0, smx = 0, smy = 0;
+      addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+      const clock = new THREE.Clock();
+      function tick() {
+        requestAnimationFrame(tick);
+        const p = window.MC.p;
+        if (p >= .999 && !reduced) { canvas.style.opacity = 0; return; }
+        canvas.style.opacity = 1;
+        const t = clock.getElapsedTime();
+        smx += (mx - smx) * .05; smy += (my - smy) * .05;
+        const [, x, y, size, ry, rz, rx] = pose(p);
+        const bob = reduced ? 0 : Math.sin(t * 1.1) * .008;
+        rig.position.set(x * visW, y * visH + bob * visH, 0);
+        const s = (size * visH) / bottleH;
+        rig.scale.setScalar(s);
+        rig.rotation.set(rx + smy * .15, ry + (reduced ? 0 : Math.sin(t * .6) * .06) + smx * .35, rz);
+        renderer.render(scene, camera);
+      }
+      tick();
+    }
+  </script>
+
+  <script src="assets/mc.js"></script>
   <script src="translations.js"></script>
   <script src="i18n-init.js"></script>
 
+  <script>
+    document.querySelectorAll('.prod-card.cs').forEach(card => {
+      const light = card.querySelector('.cs-light');
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        light.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        light.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  </script>
 </body>
 </html>

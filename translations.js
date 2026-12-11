@@ -116,7 +116,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'Email', info_web_label: 'Website', info_brand_label: 'Brand',
       info_note: 'Personalisation is available from 200 bottles. We will respond to your request as soon as possible.',
       success_title: 'THANK YOU',
-      success_text: 'We have received your message and will get back to you as soon as possible.'
+      success_text: 'We have received your message and will get back to you as soon as possible.',
+      error_send: 'Your message could not be sent. Please try again.',
+      error_network: 'No connection. Check your internet connection and try again.',
+      error_required: 'Please fill in the required fields.'
     },
     finder: {
       label: 'FIND US · RETAILERS',
@@ -254,7 +257,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'E-mail', info_web_label: 'Website', info_brand_label: 'Merk',
       info_note: 'Personalisatie is mogelijk vanaf 200 flessen. Wij beantwoorden uw aanvraag zo snel mogelijk.',
       success_title: 'BEDANKT',
-      success_text: 'We hebben uw bericht ontvangen en nemen zo snel mogelijk contact met u op.'
+      success_text: 'We hebben uw bericht ontvangen en nemen zo snel mogelijk contact met u op.',
+      error_send: 'Uw bericht kon niet worden verzonden. Probeer het opnieuw.',
+      error_network: 'Geen verbinding. Controleer uw internetverbinding en probeer opnieuw.',
+      error_required: 'Vul de verplichte velden in.'
     },
     finder: {
       label: 'VIND ONS · VERDELERS',
@@ -392,7 +398,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'E-mail', info_web_label: 'Site web', info_brand_label: 'Marque',
       info_note: 'La personnalisation est possible à partir de 200 bouteilles. Nous répondrons à votre demande dans les plus brefs délais.',
       success_title: 'MERCI',
-      success_text: 'Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.'
+      success_text: 'Nous avons bien reçu votre message et vous répondrons dans les plus brefs délais.',
+      error_send: 'Votre message n\'a pas pu être envoyé. Veuillez réessayer.',
+      error_network: 'Pas de connexion. Vérifiez votre connexion internet et réessayez.',
+      error_required: 'Veuillez remplir les champs obligatoires.'
     },
     finder: {
       label: 'NOUS TROUVER · REVENDEURS',
@@ -530,7 +539,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'E-Mail', info_web_label: 'Website', info_brand_label: 'Marke',
       info_note: 'Personalisierung ist ab 200 Flaschen möglich. Wir beantworten Ihre Anfrage so schnell wie möglich.',
       success_title: 'DANKE',
-      success_text: 'Wir haben Ihre Nachricht erhalten und werden uns so bald wie möglich bei Ihnen melden.'
+      success_text: 'Wir haben Ihre Nachricht erhalten und werden uns so bald wie möglich bei Ihnen melden.',
+      error_send: 'Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.',
+      error_network: 'Keine Verbindung. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',
+      error_required: 'Bitte füllen Sie die Pflichtfelder aus.'
     },
     finder: {
       label: 'UNS FINDEN · HÄNDLER',
@@ -668,7 +680,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'Correo', info_web_label: 'Sitio web', info_brand_label: 'Marca',
       info_note: 'La personalización es posible a partir de 200 botellas. Responderemos a su solicitud lo antes posible.',
       success_title: 'GRACIAS',
-      success_text: 'Hemos recibido su mensaje y nos pondremos en contacto con usted lo antes posible.'
+      success_text: 'Hemos recibido su mensaje y nos pondremos en contacto con usted lo antes posible.',
+      error_send: 'No se pudo enviar su mensaje. Inténtelo de nuevo.',
+      error_network: 'Sin conexión. Compruebe su conexión a internet e inténtelo de nuevo.',
+      error_required: 'Complete los campos obligatorios.'
     },
     finder: {
       label: 'ENCUÉNTRANOS · DISTRIBUIDORES',
@@ -806,7 +821,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'E-mail', info_web_label: 'Sito web', info_brand_label: 'Marchio',
       info_note: 'La personalizzazione è possibile a partire da 200 bottiglie. Risponderemo alla sua richiesta il prima possibile.',
       success_title: 'GRAZIE',
-      success_text: 'Abbiamo ricevuto il suo messaggio e la contatteremo il prima possibile.'
+      success_text: 'Abbiamo ricevuto il suo messaggio e la contatteremo il prima possibile.',
+      error_send: 'Non è stato possibile inviare il messaggio. Riprovi.',
+      error_network: 'Nessuna connessione. Controlli la connessione internet e riprovi.',
+      error_required: 'Compili i campi obbligatori.'
     },
     finder: {
       label: 'TROVACI · RIVENDITORI',
@@ -944,7 +962,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'E-post', info_web_label: 'Veebisait', info_brand_label: 'Bränd',
       info_note: 'Personaliseerimine on võimalik alates 200 pudelist. Vastame teie päringule esimesel võimalusel.',
       success_title: 'TÄNAME',
-      success_text: 'Oleme teie sõnumi kätte saanud ja võtame teiega esimesel võimalusel ühendust.'
+      success_text: 'Oleme teie sõnumi kätte saanud ja võtame teiega esimesel võimalusel ühendust.',
+      error_send: 'Teie sõnumit ei õnnestunud saata. Palun proovige uuesti.',
+      error_network: 'Ühendus puudub. Kontrollige internetiühendust ja proovige uuesti.',
+      error_required: 'Palun täitke kohustuslikud väljad.'
     },
     finder: {
       label: 'LEIA MEID · EDASIMÜÜJAD',
@@ -1082,7 +1103,10 @@ window.MISS_CHILL_TRANSLATIONS = {
       info_email_label: 'E-mail', info_web_label: 'Website', info_brand_label: 'Marca',
       info_note: 'A personalização é possível a partir de 200 garrafas. Responderemos ao seu pedido o mais brevemente possível.',
       success_title: 'OBRIGADO',
-      success_text: 'Recebemos a sua mensagem e entraremos em contacto consigo o mais brevemente possível.'
+      success_text: 'Recebemos a sua mensagem e entraremos em contacto consigo o mais brevemente possível.',
+      error_send: 'Não foi possível enviar a sua mensagem. Tente novamente.',
+      error_network: 'Sem ligação. Verifique a sua ligação à internet e tente novamente.',
+      error_required: 'Preencha os campos obrigatórios.'
     },
     finder: {
       label: 'ENCONTRE-NOS · DISTRIBUIDORES',

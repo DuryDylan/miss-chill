@@ -6,377 +6,53 @@
   <link rel="icon" type="image/png" href="brand_assets/favicon.png">
   <title>Personaliseer Miss Chill | Eigen Etiket & Geschenken | Sir Chill</title>
   <meta name="description" content="Personaliseer een fles Miss Chill met uw eigen ontwerp of boodschap. Het perfecte alcoholvrije bedrijfsgeschenk van Sir Chill. Beschikbaar vanaf 200 flessen.">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/mc.css">
   <script src="https://cdn.jsdelivr.net/npm/i18next@23/dist/umd/i18next.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/i18next-browser-languagedetector@8/dist/umd/i18nextBrowserLanguageDetector.min.js"></script>
   <style>
-    /* ── DESIGN TOKENS ── */
-    :root {
-      --c-bg:          #FAF2EC;
-      --c-text-alt:    #FAF2EC;
-      --c-placeholder: #2A1520;
-      --c-accent:      #C96B7E;
-      --c-secondary:   #C9A254;
-      --c-dark:        #1C1016;
-      --width:   90vw;
-      --offset:  calc((100vw - var(--width)) / 2);
-    }
-    @media screen and (min-width: 960px) { :root { --width: 95vw; } }
+    /* ═════════ HERO ═════════ */
+    #pers-hero { position: relative; overflow: hidden; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-bottom: clamp(4rem, 8vw, 6rem); }
+    #pers-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 60% at 75% 45%, rgba(240,128,111,.22), transparent 70%); pointer-events: none; }
+    .pers-title { margin-top: 1.4rem; font-size: clamp(2.6rem, 5.2vw, 5.8rem); overflow-wrap: anywhere; }
+    .pers-desc { margin-top: 2rem; }
 
-    /* ── RESET ── */
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
-    blockquote,body,dd,dl,dt,fieldset,figure,
-    h1,h2,h3,h4,h5,h6,hr,html,iframe,legend,
-    li,ol,p,pre,ul { border:none; margin:0; padding:0; }
-    html, body { min-height:100%; width:100%; }
-    html { line-height:1; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
-    body {
-      background-color: var(--c-bg);
-      color: var(--c-placeholder);
-      font-family: 'Bebas Neue', Helvetica, sans-serif;
-      font-size: max(2rem, min(2vw, 3rem));
-      line-height: 100%;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    body::-webkit-scrollbar { display: none; }
-    ::selection { background: var(--c-secondary); color: var(--c-accent); }
-    img { max-width:100%; height:auto; display:block; }
-    a { color:inherit; text-decoration:none; }
+    .pers-stat { margin-top: 2.6rem; display: flex; align-items: center; gap: 1.2rem; }
+    .pers-stat-num { font-family: var(--serif); font-variation-settings: 'opsz' 24; font-weight: 500; font-size: clamp(4rem, 8vw, 7rem); line-height: .9; color: var(--champagne); font-variant-numeric: tabular-nums; min-width: 3ch; }
+    .pers-stat-text { white-space: pre-line; font-size: .85rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.45; color: rgba(255,248,243,.86); padding-left: 1.2rem; border-left: 1px solid rgba(217,183,126,.5); }
 
-    /* ══════════════════════════════════════════
-       NAV
-    ══════════════════════════════════════════ */
-    #nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      padding: 1.4rem var(--offset);
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(250,242,236,.95);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201,107,126,.08);
+    /* tilt card with the bottle */
+    .pers-visual { position: relative; display: grid; place-items: center; }
+    .pers-card { width: min(100%, 460px); aspect-ratio: 4/5; position: relative; }
+    .pers-card-inner {
+      position: absolute; inset: 0; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(160deg, #F7A597, var(--coral) 55%, #D9604F);
+      box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 30px 60px rgba(20,4,8,.35), 0 60px 120px rgba(20,4,8,.25);
+      transition: transform .5s var(--ease);
+      transform-style: preserve-3d;
     }
-    .nav-logo img { height: 3.8rem; width: auto; object-fit: contain; transition: opacity .3s; }
-    .nav-logo:hover img { opacity: .7; }
-    .nav-links {
-      display: flex; gap: 2.5rem;
-      font-size: 1rem; letter-spacing: .2em;
-      color: var(--c-accent);
-    }
-    .nav-links a:hover { color: var(--c-secondary); }
-    .nav-links a.active { color: var(--c-secondary); border-bottom: 1px solid var(--c-secondary); padding-bottom: 2px; }
-    .lang-selector { position: relative; margin-left: 1.5rem; }
-    .lang-current {
-      background: none; border: 1px solid rgba(201,107,126,.3);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .92rem; font-weight: 600; letter-spacing: .18em;
-      color: var(--c-accent); cursor: pointer;
-      padding: .7rem 1.4rem;
-      transition: border-color .2s, color .2s;
-      display: flex; align-items: center; gap: .6rem;
-    }
-    .lang-current:hover { border-color: var(--c-secondary); color: var(--c-secondary); }
-    .lang-current svg { width: .8rem; height: .8rem; opacity: .6; transition: transform .2s; }
-    .lang-selector.open .lang-current svg { transform: rotate(180deg); }
-    .lang-dropdown {
-      position: absolute; top: calc(100% + .6rem); right: 0;
-      background: var(--c-bg); border: 1px solid rgba(201,162,84,.25);
-      min-width: 220px; list-style: none;
-      opacity: 0; pointer-events: none;
-      transform: translateY(-6px); transition: opacity .2s, transform .2s; z-index: 300;
-    }
-    .lang-selector.open .lang-dropdown { opacity: 1; pointer-events: all; transform: none; }
-    .lang-dropdown li:not(:last-child) { border-bottom: 1px solid rgba(201,162,84,.1); }
-    .lang-option {
-      width: 100%; background: none; border: none; text-align: left;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .85rem; font-weight: 600; letter-spacing: .14em;
-      color: var(--c-placeholder); cursor: pointer;
-      padding: 1rem 1.6rem; display: flex; align-items: center; gap: 1rem;
-      transition: color .15s, background .15s;
-    }
-    .lang-option span { font-weight: 400; color: var(--c-secondary); letter-spacing: .05em; font-size: .78rem; }
-    .lang-option:hover { color: var(--c-accent); background: rgba(201,107,126,.04); }
-    .lang-option.active { color: var(--c-accent); }
-    .lang-option.active::after { content: ''; display: block; width: .4rem; height: .4rem; border-radius: 50%; background: var(--c-secondary); margin-left: auto; }
+    .pers-card-inner img { position: absolute; left: 50%; top: 52%; width: 92%; transform: translate(-50%, -50%) translateZ(40px); filter: drop-shadow(0 24px 30px rgba(91,26,43,.4)); }
+    .pers-card-label { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.2rem; display: flex; justify-content: space-between; align-items: center; font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); transform: translateZ(30px); }
+    .pers-card-label b { font-family: var(--serif); font-variation-settings: 'opsz' 18; font-style: italic; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 1.1rem; }
+    .pers-lady { position: absolute; right: -6%; bottom: -14%; width: 70%; filter: brightness(0) invert(1); opacity: .12; pointer-events: none; }
 
-    /* ══════════════════════════════════════════
-       HERO
-    ══════════════════════════════════════════ */
-    #pers-hero {
-      padding: 13rem var(--offset) 10rem;
-      background: var(--c-dark);
-      position: relative;
-      overflow: hidden;
-    }
-    /* Decorative gold circle — right side */
-    #pers-hero::before {
-      content: '';
-      position: absolute;
-      right: -12vw; top: 50%;
-      transform: translateY(-50%);
-      width: 60vw; aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px solid rgba(201,162,84,.06);
-      pointer-events: none;
-    }
-    #pers-hero::after {
-      content: '';
-      position: absolute;
-      right: -6vw; top: 50%;
-      transform: translateY(-50%);
-      width: 44vw; aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px solid rgba(201,162,84,.04);
-      pointer-events: none;
-    }
-    .pers-eyebrow {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .95rem; font-weight: 700; letter-spacing: .32em;
-      text-transform: uppercase; color: var(--c-secondary);
-      margin-bottom: 2.5rem;
-    }
-    .pers-title {
-      font-size: clamp(5rem, 10.5vw, 14rem);
-      line-height: .85;
-      color: var(--c-text-alt);
-      text-transform: uppercase;
-      letter-spacing: -.01em;
-      margin-bottom: 5rem;
-    }
-    .pers-title .gold { color: var(--c-secondary); }
-    .pers-desc {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.1rem; font-weight: 400; line-height: 1.75;
-      color: rgba(250,242,236,.45);
-      max-width: 56ch;
-    }
-    .pers-stat {
-      display: flex; align-items: baseline; gap: 1.8rem;
-      margin-top: 5.5rem; padding-top: 3.5rem;
-      border-top: 1px solid rgba(201,162,84,.14);
-      max-width: 56ch;
-    }
-    .pers-stat-num {
-      font-size: clamp(5rem, 7vw, 10rem);
-      line-height: 1; color: var(--c-secondary);
-    }
-    .pers-stat-text {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem; font-weight: 700; letter-spacing: .22em;
-      text-transform: uppercase;
-      color: rgba(250,242,236,.3);
-      line-height: 1.45;
-    }
-
-    /* ══════════════════════════════════════════
-       HOW WE WORK
-    ══════════════════════════════════════════ */
-    #pers-how {
-      padding: 11rem var(--offset) 13rem;
-      background: var(--c-bg);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7rem;
-      align-items: start;
-    }
-    .pers-how-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .9rem; font-weight: 700; letter-spacing: .32em;
-      text-transform: uppercase; color: var(--c-secondary);
-      margin-bottom: 2.5rem;
-    }
-    .pers-how-title {
-      font-size: clamp(3.5rem, 5.5vw, 8rem);
-      line-height: .86;
-      color: var(--c-placeholder);
-      text-transform: uppercase;
-    }
-    .pers-how-right { padding-top: 5rem; }
-    .pers-how-desc {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.05rem; font-weight: 400; line-height: 1.85;
-      color: rgba(42,21,32,.62);
-      margin-bottom: 4rem;
-      border-top: 1px solid rgba(201,162,84,.18);
-      padding-top: 2.5rem;
-    }
-    .pers-cta {
-      display: inline-flex; align-items: center; gap: 1.2rem;
-      font-size: .9rem; letter-spacing: .24em;
-      text-transform: uppercase;
-      color: var(--c-placeholder);
-      background: var(--c-secondary);
-      padding: 1.5rem 4.5rem;
-      transition: background .25s, color .25s;
-    }
-    .pers-cta:hover { background: var(--c-placeholder); color: var(--c-bg); }
-    .pers-cta:active { opacity: .85; }
-    .pers-cta:focus-visible { outline: 2px solid var(--c-secondary); outline-offset: 4px; }
+    /* ═════════ HOW ═════════ */
+    #pers-how { padding: clamp(6rem, 12vw, 11rem) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
+    .pers-how-left { position: sticky; top: calc(var(--nav-h) + 3rem); }
+    .pers-how-title { margin-top: 1.2rem; font-size: clamp(2.8rem, 6vw, 6rem); color: var(--bordeaux); }
+    .pers-how-title .it { display: block; font-style: italic; color: var(--coral-deep); }
+    .pers-how-desc { font-family: var(--serif); font-variation-settings: 'opsz' 18; font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1.35; color: var(--bordeaux); }
+    .pers-how-desc .wr { transition: opacity .2s linear; }
+    .pers-cta { margin-top: 3rem; }
 
     @media (max-width: 900px) {
-      #pers-how { grid-template-columns: 1fr; gap: 4rem; }
-      .pers-how-right { padding-top: 0; }
-    }
-
-    /* ══════════════════════════════════════════
-       FOOTER
-    ══════════════════════════════════════════ */
-    #footer {
-      padding: 4rem var(--offset);
-      background: var(--c-dark);
-      border-top: 1px solid rgba(201,162,84,.12);
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 2rem;
-    }
-    .footer-logo img { height: 2.4rem; width: auto; object-fit: contain; filter: brightness(0) invert(1); opacity: .5; transition: opacity .3s; }
-    .footer-logo:hover img { opacity: .8; }
-    .footer-links {
-      display: flex; gap: 2.2rem; flex-wrap: wrap;
-      font-size: .9rem; letter-spacing: .16em;
-      color: rgba(250,242,236,.3);
-    }
-    .footer-links a:hover { color: var(--c-secondary); }
-    .footer-copy {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .82rem; font-weight: 400; letter-spacing: .1em;
-      color: rgba(250,242,236,.18);
-    }
-
-    /* ══════════════════════════════════════════
-       LANGUAGE MODAL
-    ══════════════════════════════════════════ */
-    #lang-modal {
-      position: fixed; inset: 0; z-index: 500;
-      background: rgba(28,16,22,.6);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none; transition: opacity .35s ease;
-    }
-    #lang-modal.visible { opacity: 1; pointer-events: all; }
-    .lang-modal-card {
-      background: var(--c-bg); border: 1px solid rgba(201,162,84,.2);
-      padding: 3.5rem 3rem 2.5rem; max-width: 520px; width: 92%; text-align: center;
-    }
-    .lang-modal-logo { height: 4.5rem; margin: 0 auto 2rem; }
-    .lang-modal-tagline {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .9rem; font-weight: 400; letter-spacing: .28em;
-      text-transform: uppercase; color: var(--c-secondary); margin-bottom: 2.2rem;
-    }
-    .lang-modal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 1.8rem; }
-    .lang-modal-btn {
-      display: flex; flex-direction: column; align-items: center; gap: .4rem;
-      padding: 1.5rem .8rem; background: none; border: 1px solid rgba(201,162,84,.18); cursor: pointer;
-      transition: border-color .2s, background .2s;
-    }
-    .lang-modal-btn:hover { border-color: var(--c-secondary); background: rgba(201,162,84,.05); }
-    .lang-modal-btn strong { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: .06em; color: var(--c-placeholder); transition: color .2s; }
-    .lang-modal-btn span { font-family: 'Barlow Condensed', sans-serif; font-size: .9rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--c-secondary); }
-    .lang-modal-btn:hover strong { color: var(--c-accent); }
-    #lang-modal-skip {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .8rem; letter-spacing: .16em; text-transform: uppercase;
-      color: rgba(42,21,32,.3); cursor: pointer; transition: color .2s; display: inline-block;
-    }
-    #lang-modal-skip:hover { color: var(--c-accent); }
-
-    /* ── REVEAL ── */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.25,.46,.45,.94), transform .9s cubic-bezier(.25,.46,.45,.94); }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-    .d1 { transition-delay: .12s; }
-    .d2 { transition-delay: .24s; }
-    .d3 { transition-delay: .36s; }
-
-    /* ── LANGUAGE MODAL — MOBILE ── */
-    @media (max-width: 480px) {
-      .lang-modal-card { padding: 1.8rem 1.2rem 1.5rem; max-height: 92vh; overflow-y: auto; }
-      .lang-modal-logo { height: 3rem; margin-bottom: 1rem; }
-      .lang-modal-tagline { font-size: .72rem; margin-bottom: 1rem; }
-      .lang-modal-grid { gap: .4rem; margin-bottom: 1rem; }
-      .lang-modal-btn { padding: .85rem .3rem; gap: .2rem; }
-      .lang-modal-btn strong { font-size: 1.5rem; }
-      .lang-modal-btn span { font-size: .68rem; letter-spacing: .05em; }
-      #lang-modal-skip { font-size: .72rem; }
-    }
-
-    /* ═══════════════════════════════════════════
-       HAMBURGER & MOBILE NAV
-    ═══════════════════════════════════════════ */
-    .nav-hamburger {
-      display: none;
-      background: none; border: none; cursor: pointer;
-      padding: .5rem; flex-direction: column; gap: 5px;
-      z-index: 600; position: relative;
-      color: var(--c-accent);
-    }
-    .ham-line {
-      display: block;
-      width: 24px; height: 1.5px;
-      background: currentColor;
-      transition: transform .3s cubic-bezier(.25,.46,.45,.94), opacity .3s;
-      transform-origin: center;
-    }
-    .nav-hamburger.is-open .ham-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .nav-hamburger.is-open .ham-line:nth-child(2) { transform: translateY(-6.5px) rotate(-45deg); }
-
-    .mob-menu {
-      position: fixed; inset: 0; z-index: 500;
-      background: var(--c-dark);
-      display: flex; flex-direction: column;
-      padding: 6.5rem 2rem 3rem;
-      opacity: 0; pointer-events: none;
-      transform: translateY(-8px);
-      transition: opacity .3s ease, transform .3s ease;
-      overflow-y: auto;
-    }
-    .mob-menu.is-open { opacity: 1; pointer-events: all; transform: none; }
-    .mob-menu-links { display: flex; flex-direction: column; flex: 1; }
-    .mob-menu-links a {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.6rem, 12vw, 4rem);
-      letter-spacing: .05em; text-transform: uppercase;
-      color: rgba(250,242,236,.75);
-      border-bottom: 1px solid rgba(201,162,84,.12);
-      padding: .85rem 0;
-      transition: color .2s, padding-left .2s;
-      display: block;
-    }
-    .mob-menu-links a:hover,
-    .mob-menu-links a.active { color: var(--c-secondary); padding-left: .5rem; }
-    .mob-lang-row {
-      display: flex; flex-wrap: wrap; gap: .5rem;
-      padding-top: 2rem; margin-top: auto;
-      border-top: 1px solid rgba(201,162,84,.1);
-    }
-    .mob-lang-btn {
-      background: none; border: 1px solid rgba(201,162,84,.2);
-      color: rgba(250,242,236,.45);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: .8rem; font-weight: 700; letter-spacing: .14em;
-      padding: .55rem 1rem; cursor: pointer;
-      transition: border-color .2s, color .2s, background .2s;
-    }
-    .mob-lang-btn.active, .mob-lang-btn:hover {
-      border-color: var(--c-secondary); color: rgba(250,242,236,.9);
-      background: rgba(201,162,84,.06);
-    }
-
-    /* ── RESPONSIVE ≤ 768px ── */
-    @media (max-width: 768px) {
-      .nav-links, .lang-selector { display: none !important; }
-      .nav-hamburger { display: flex; }
-
-      #pers-hero { padding: 9rem 1.4rem 6rem; }
-      .pers-title { font-size: clamp(2.4rem, 9.5vw, 5rem); letter-spacing: -.01em; }
-      .pers-desc { font-size: .95rem; max-width: 100%; }
-
-      #pers-how { padding: 5rem 1.4rem 6rem; gap: 3rem; }
-      .pers-how-title { font-size: clamp(2.4rem, 9vw, 4.5rem); }
-      .pers-cta { padding: 1.2rem 2.8rem; }
-
-      #footer { padding: 2.5rem 1.4rem; flex-direction: column; align-items: flex-start; gap: 1.4rem; }
-      .footer-links { gap: 1.4rem; font-size: .82rem; }
+      #pers-hero { grid-template-columns: 1fr; min-height: 0; }
+      .pers-visual { margin-top: 1rem; }
+      .pers-card { width: min(78vw, 380px); }
+      #pers-how { grid-template-columns: 1fr; }
+      .pers-how-left { position: static; }
     }
   </style>
 </head>
@@ -384,36 +60,39 @@
 
   <!-- ══════════ NAV ══════════ -->
   <nav id="nav">
-    <a href="index.html" class="nav-logo" aria-label="Miss Chill home">
-      <img src="brand_assets/Miss Chill Logo.webp" alt="Miss Chill" width="350" height="100">
-    </a>
     <div class="nav-links" aria-label="Navigation">
       <a href="index.html#about" data-i18n="nav.story">Story</a>
       <a href="index.html#products" data-i18n="nav.products">Products</a>
-      <a href="personaliseren.html" class="active" data-i18n="nav.personalize">Personaliseren</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
-      <a href="vind-een-verdeler.html" data-i18n="nav.find_us">Find Us</a>
+      <a href="personaliseren.html" aria-current="page" data-i18n="nav.personalize">Personaliseren</a>
     </div>
-    <div class="lang-selector" role="navigation" aria-label="Language">
-      <button class="lang-current" aria-haspopup="listbox" aria-label="Select language">
-        <span class="lang-current-code">EN</span>
-        <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
+    <a href="index.html" class="nav-logo" aria-label="Miss Chill home">
+      <img src="brand_assets/Miss Chill Logo.webp" alt="Miss Chill" width="350" height="100">
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="contact.html" data-i18n="nav.contact">Contact</a>
+        <a href="vind-een-verdeler.html" data-i18n="nav.find_us">Find Us</a>
+      </div>
+      <div class="lang-selector" role="navigation" aria-label="Language">
+        <button class="lang-current" aria-haspopup="listbox" aria-label="Select language">
+          <span class="lang-current-code">EN</span>
+          <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg>
+        </button>
+        <ul class="lang-dropdown" role="listbox">
+          <li><button class="lang-option" data-lang="en" role="option">EN <span>English</span></button></li>
+          <li><button class="lang-option" data-lang="nl" role="option">NL <span>Nederlands</span></button></li>
+          <li><button class="lang-option" data-lang="fr" role="option">FR <span>Français</span></button></li>
+          <li><button class="lang-option" data-lang="de" role="option">DE <span>Deutsch</span></button></li>
+          <li><button class="lang-option" data-lang="es" role="option">ES <span>Español</span></button></li>
+          <li><button class="lang-option" data-lang="it" role="option">IT <span>Italiano</span></button></li>
+          <li><button class="lang-option" data-lang="et" role="option">ET <span>Eesti</span></button></li>
+          <li><button class="lang-option" data-lang="pt" role="option">PT <span>Português</span></button></li>
+        </ul>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span class="ham-line"></span><span class="ham-line"></span>
       </button>
-      <ul class="lang-dropdown" role="listbox">
-        <li><button class="lang-option" data-lang="en" role="option">EN <span>English</span></button></li>
-        <li><button class="lang-option" data-lang="nl" role="option">NL <span>Nederlands</span></button></li>
-        <li><button class="lang-option" data-lang="fr" role="option">FR <span>Français</span></button></li>
-        <li><button class="lang-option" data-lang="de" role="option">DE <span>Deutsch</span></button></li>
-        <li><button class="lang-option" data-lang="es" role="option">ES <span>Español</span></button></li>
-        <li><button class="lang-option" data-lang="it" role="option">IT <span>Italiano</span></button></li>
-        <li><button class="lang-option" data-lang="et" role="option">ET <span>Eesti</span></button></li>
-        <li><button class="lang-option" data-lang="pt" role="option">PT <span>Português</span></button></li>
-      </ul>
     </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
-      <span class="ham-line"></span>
-      <span class="ham-line"></span>
-    </button>
   </nav>
 
   <!-- ══════════ MOBILE MENU ══════════ -->
@@ -421,68 +100,70 @@
     <nav class="mob-menu-links">
       <a href="index.html#about" data-i18n="nav.story">Verhaal</a>
       <a href="index.html#products" data-i18n="nav.products">Producten</a>
-      <a href="personaliseren.html" class="active" data-i18n="nav.personalize">Personaliseren</a>
+      <a href="personaliseren.html" aria-current="page" data-i18n="nav.personalize">Personaliseren</a>
       <a href="contact.html" data-i18n="nav.contact">Contact</a>
       <a href="vind-een-verdeler.html" data-i18n="nav.find_us">Vind Ons</a>
     </nav>
     <div class="mob-lang-row">
-      <button class="mob-lang-btn" data-lang="en">EN</button>
-      <button class="mob-lang-btn" data-lang="nl">NL</button>
-      <button class="mob-lang-btn" data-lang="fr">FR</button>
-      <button class="mob-lang-btn" data-lang="de">DE</button>
-      <button class="mob-lang-btn" data-lang="es">ES</button>
-      <button class="mob-lang-btn" data-lang="it">IT</button>
-      <button class="mob-lang-btn" data-lang="et">ET</button>
-      <button class="mob-lang-btn" data-lang="pt">PT</button>
+      <button class="mob-lang-btn" data-lang="en">EN</button><button class="mob-lang-btn" data-lang="nl">NL</button><button class="mob-lang-btn" data-lang="fr">FR</button><button class="mob-lang-btn" data-lang="de">DE</button><button class="mob-lang-btn" data-lang="es">ES</button><button class="mob-lang-btn" data-lang="it">IT</button><button class="mob-lang-btn" data-lang="et">ET</button><button class="mob-lang-btn" data-lang="pt">PT</button>
     </div>
   </div>
 
+
+
   <!-- ══════════ HERO ══════════ -->
-  <section id="pers-hero" aria-labelledby="pers-title">
-    <p class="pers-eyebrow reveal" data-i18n="personalize.eyebrow">INHOUSE PRODUCTIE · OP MAAT</p>
-    <h1 class="pers-title reveal d1" id="pers-title">
-      <span data-i18n="personalize.title1">PERSONALISEER</span><br>
-      <span class="gold" data-i18n="personalize.title2">JOUW MISS CHILL</span>
-    </h1>
-    <p class="pers-desc reveal d2" data-i18n="personalize.desc">
-      Door onze volledige inhouse productie personaliseren we jouw fles Miss Chill, voor iedere gelegenheid of volgens de branding van je bedrijf. Je kiest je favoriete Miss Chill product of gaat nog een stapje verder met een gepersonaliseerde drank volgens jouw smaakvoorkeuren. Personalisatie kan vanaf een minimum van 200 flessen.
-    </p>
-    <div class="pers-stat reveal d3" aria-label="Minimum bestelling: 200 flessen">
-      <span class="pers-stat-num">200</span>
-      <span class="pers-stat-text" data-i18n="personalize.min_label">Minimum<br>flessen</span>
+  <section id="pers-hero" class="page-hero" data-dark aria-labelledby="pers-title">
+    <div>
+      <p class="eyebrow reveal" data-i18n="personalize.eyebrow">INHOUSE PRODUCTIE · OP MAAT</p>
+      <h1 class="pers-title page-title display reveal d1" id="pers-title">
+        <span data-i18n="personalize.title1">PERSONALISEER</span>
+        <span class="l2" data-i18n="personalize.title2">JOUW MISS CHILL</span>
+      </h1>
+      <p class="pers-desc lead reveal d2" data-i18n="personalize.desc">Door onze volledige inhouse productie personaliseren we jouw fles Miss Chill, voor iedere gelegenheid of volgens de branding van je bedrijf. Je kiest je favoriete Miss Chill product of gaat nog een stapje verder met een gepersonaliseerde drank volgens jouw smaakvoorkeuren. Personalisatie kan vanaf een minimum van 200 flessen.</p>
+      <div class="pers-stat reveal d3">
+        <span class="pers-stat-num" data-ticker="200" aria-hidden="true">200</span>
+        <span class="sr-only">200</span>
+        <span class="pers-stat-text" data-i18n="personalize.min_label">Minimum
+flessen</span>
+      </div>
+    </div>
+
+    <div class="pers-visual reveal d2" aria-hidden="true">
+      <div class="pers-card" data-tilt>
+        <div class="pers-card-inner" data-tilt-inner>
+          <img src="brand_assets/miss-chill-front-1000.webp" srcset="brand_assets/miss-chill-front-600.webp 600w, brand_assets/miss-chill-front-1000.webp 1000w, brand_assets/miss-chill-front.webp 1745w" sizes="(max-width: 760px) 80vw, 34vw" alt="" width="1745" height="1800">
+          <div class="pers-card-label"><b>Miss Chill</b><span>50cl</span></div>
+        </div>
+      </div>
+      <img class="pers-lady" src="brand_assets/MISS CHILL FINAL2.webp" alt="" width="1775" height="1068">
     </div>
   </section>
 
   <!-- ══════════ HOW WE WORK ══════════ -->
   <section id="pers-how" aria-labelledby="pers-how-title">
     <div class="pers-how-left reveal">
-      <p class="pers-how-label" data-i18n="personalize.how_label">HOE GAAN WE TE WERK?</p>
-      <h2 class="pers-how-title" id="pers-how-title">
+      <p class="eyebrow" data-i18n="personalize.how_label">HOE GAAN WE TE WERK?</p>
+      <h2 class="pers-how-title display" id="pers-how-title">
         <span data-i18n="personalize.how_title1">VAN JOUW</span><br>
-        <span data-i18n="personalize.how_title2">IDEE NAAR</span><br>
-        <span data-i18n="personalize.how_title3">JOUW FLES</span>
+        <span data-i18n="personalize.how_title2">IDEE NAAR</span>
+        <span class="it" data-i18n="personalize.how_title3">JOUW FLES</span>
       </h2>
     </div>
-    <div class="pers-how-right reveal d1">
-      <p class="pers-how-desc" data-i18n="personalize.how_desc">
-        Jij vraagt het, wij bekijken de mogelijkheden. Miss Chill gaat graag een stapje verder. Vanuit onze rechthoekige fles zoeken we samen naar een mooi resultaat. We gaan aan de slag met jouw voorkeuren en voegen decor, tekst en de look-and-feel toe die jij voor ogen hebt.
-      </p>
-      <a href="contact.html" class="pers-cta">
-        <span data-i18n="personalize.cta">Contacteer ons</span> &nbsp;→
+    <div class="pers-how-right">
+      <p class="pers-how-desc" data-i18n="personalize.how_desc" data-word-reveal>Jij vraagt het, wij bekijken de mogelijkheden. Miss Chill gaat graag een stapje verder. Vanuit onze rechthoekige fles zoeken we samen naar een mooi resultaat. We gaan aan de slag met jouw voorkeuren en voegen decor, tekst en de look-and-feel toe die jij voor ogen hebt.</p>
+      <a href="contact.html" class="btn dark pers-cta">
+        <span data-i18n="personalize.cta">Contacteer ons</span>
+        <svg viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4"/></svg>
       </a>
     </div>
   </section>
 
   <!-- ══════════ FOOTER ══════════ -->
-  <footer id="footer">
-    <a href="index.html" class="footer-logo" aria-label="Miss Chill home">
-      <img src="brand_assets/Miss Chill Logo.webp" alt="Miss Chill" width="350" height="100" loading="lazy">
-    </a>
+  <footer id="footer" data-dark>
+    <a href="index.html" class="footer-logo" aria-label="Miss Chill home"><img src="brand_assets/Miss Chill Logo.webp" alt="Miss Chill" width="350" height="100" loading="lazy"></a>
     <nav class="footer-links" aria-label="Footer navigatie">
       <a href="index.html#about" data-i18n="footer.story">Story</a>
       <a href="index.html#products" data-i18n="footer.products">Products</a>
-      <a href="personaliseren.html" data-i18n="nav.personalize">Personaliseren</a>
-      <a href="contact.html" data-i18n="nav.contact">Contact</a>
       <a href="vind-een-verdeler.html" data-i18n="footer.find_us">Find Us</a>
       <a href="https://www.instagram.com/sirchillginofficial/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="https://www.facebook.com/SirChillsgin?locale=nl_BE" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -510,61 +191,9 @@
     </div>
   </div>
 
-  <script>
-    const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
-    reveals.forEach(el => io.observe(el));
 
-    // Mobile menu
-    (function() {
-      const btn = document.getElementById('nav-hamburger');
-      const menu = document.getElementById('mob-menu');
-      if (!btn || !menu) return;
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const open = menu.classList.toggle('is-open');
-        btn.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', String(open));
-        menu.setAttribute('aria-hidden', String(!open));
-        document.body.style.overflow = open ? 'hidden' : '';
-      });
-      menu.querySelectorAll('.mob-menu-links a').forEach(function(a) {
-        a.addEventListener('click', function() {
-          menu.classList.remove('is-open');
-          btn.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-          menu.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-        });
-      });
-      function updateMobLang() {
-        var lang = (typeof i18next !== 'undefined' && i18next.isInitialized)
-          ? i18next.language.split('-')[0]
-          : (localStorage.getItem('miss-chill-lang') || 'en');
-        menu.querySelectorAll('.mob-lang-btn').forEach(function(b) {
-          b.classList.toggle('active', b.dataset.lang === lang);
-        });
-      }
-      menu.querySelectorAll('.mob-lang-btn').forEach(function(b) {
-        b.addEventListener('click', function() {
-          if (typeof setLanguage === 'function') setLanguage(b.dataset.lang);
-          menu.classList.remove('is-open');
-          btn.classList.remove('is-open');
-          btn.setAttribute('aria-expanded', 'false');
-          menu.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-        });
-      });
-      var prevHook = window._onI18nUpdate;
-      window._onI18nUpdate = function() {
-        if (typeof prevHook === 'function') prevHook();
-        updateMobLang();
-      };
-      setTimeout(updateMobLang, 300);
-    })();
-  </script>
+
+  <script src="assets/mc.js"></script>
   <script src="translations.js"></script>
   <script src="i18n-init.js"></script>
 </body>

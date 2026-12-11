@@ -1,0 +1,9 @@
+# Source and tooling files: not needed on the live site
+miss-chill-proefmodel-*.glb
+brand_assets/Moodboard.png
+temporary screenshots
+screenshot.js
+serve.js
+CLAUDE.md
+*.png
+!brand_assets/favicon.png
